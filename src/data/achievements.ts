@@ -45,7 +45,7 @@ export const achievements: Achievement[] = [
     logo: '/images/recognition/hackhazards-logo.png',
     title: 'Global Rank 6–25 — HACKHAZARDS ‘26',
     description:
-      'ARIA, built by team Kasukabe Defence Group, placed among the top 25 teams — the top 1% of builders — at HACKHAZARDS ‘26, an international hackathon hosted by the NAMESPACE community with 51+ countries, 31,000+ builders, and 2,600+ projects competing.',
+      'ARIA, entered under our student hackathon team Kasukabe Defence Group, placed among the top 25 teams — the top 1% of builders — at HACKHAZARDS ‘26, an international hackathon hosted by the NAMESPACE community with 51+ countries, 31,000+ builders, and 2,600+ projects competing.',
     caption: 'Organized by NAMESPACE',
     proofImage: '/images/gallery/event-1.png',
     proofAlt:
@@ -80,7 +80,7 @@ export const achievements: Achievement[] = [
     logo: '/images/recognition/manipal-university-jaipur-logo.png',
     title: 'Felicitated at Tea with President – Version 12',
     description:
-      "Team Kasukabe Defence Group was felicitated by the leadership of Manipal University Jaipur at Tea with President – Version 12, recognising wins at HackHazards '26 and 1st position at the Vibe Coding National Hackathon.",
+      "Our student team (Kasukabe Defence Group) was felicitated by the leadership of Manipal University Jaipur at Tea with President – Version 12, recognising wins at HackHazards '26 and 1st position at the Vibe Coding National Hackathon.",
     caption: 'Manipal University Jaipur',
     proofImage: '/images/gallery/tea-with-president-1.jpg',
     proofAlt: 'Kasukabe Defence Group with Manipal University Jaipur leadership at Tea with President – Version 12',
@@ -96,12 +96,13 @@ export const achievements: Achievement[] = [
   {
     id: 'seva-first-2026',
     logo: '/images/recognition/seva-first-innovation-challenge-logo-dark.png',
-    title: '3rd Rank at Block Level – Seva First Innovation Challenge 2026',
+    title: 'First Place at Seva First Innovation Challenge 2026',
     description:
-      'ARIA AI secured 3rd Rank at the Block Level in the Seva First Innovation Challenge 2026 (Sanganer, Jaipur, Rajasthan) and qualified for the District Level.',
-    caption: 'Seva First Innovation Challenge 2026',
-    proofImage: '/images/gallery/block-level-merit-list.jpg',
-    proofAlt: 'Block-level merit list, Sanganer, Jaipur, showing ARIA AI at rank 3',
+      'ARIA AI secured first place at the District Level in the Seva First Innovation Challenge 2026 (Jaipur, Rajasthan), organised by DoIT&C, Government of Rajasthan, under the iStart Rajasthan initiative.',
+    caption: 'Seva First Innovation Challenge 2026 · 09 Dec 2026',
+    proofImage: '/images/gallery/seva-first-district-2026.jpg',
+    proofAlt:
+      'Certificate of Achievement awarded to ARIA AI (Durgesh Sharma) for First Prize at the District Level in the Seva First Innovation Challenge 2026, organised by DoIT&C, Government of Rajasthan, under iStart Rajasthan (09-12-2026)',
     proofKind: 'certificate',
   },
   {

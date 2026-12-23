@@ -1,9 +1,9 @@
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { founders, websiteCredit } from '../data/founders';
+import { founders } from '../data/founders';
 
-/** LinkedIn "in" brand mark shared by founder cards and the website credit card. */
+/** LinkedIn "in" brand mark used on founder cards. */
 const LinkedInIcon: React.FC = () => (
   <svg
     viewBox="0 0 24 24"
@@ -51,7 +51,7 @@ export const AboutUs: React.FC = () => {
       {/* Fix #12, #14: Shared Navbar with dynamic active state */}
       <Navbar />
 
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {/* Page Header */}
         <section className="custom-cream-bg text-surface-container-lowest relative py-12 lg:py-20 px-5 sm:px-6 lg:px-10">
           <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(circle,_rgba(92,26,36,0.06)_0%_,_transparent_70%)]" aria-hidden="true"></div>
@@ -88,7 +88,7 @@ export const AboutUs: React.FC = () => {
             {/* Section Heading above two columns */}
             <h2
               id="our-journey-heading"
-              className="font-heading text-headline-lg font-semibold text-[#F2EDE9] mb-8 md:mb-10 scroll-margin-[76px] sm:scroll-margin-16"
+              className="font-heading text-headline-lg font-semibold text-[#F2EDE9] mb-8 md:mb-10 scroll-mt-[76px] sm:scroll-mt-16"
             >
               Our Journey
             </h2>
@@ -124,10 +124,10 @@ export const AboutUs: React.FC = () => {
 
             {/* Desktop Timeline (>= 768px) */}
             <div className="hidden md:block relative pt-10 pb-4">
-              {/* Continuous horizontal line spanning full container width (exact vertical center y = 54px) */}
-              <div className="absolute top-[54px] left-0 right-0 -translate-y-1/2 h-[2px] pointer-events-none" aria-hidden="true">
-                {/* Burgundy solid line from left edge (0) to current-stage marker (75%) */}
-                <div className="absolute left-0 right-[25%] top-0 h-[2px] bg-[#5C1A24] overflow-hidden">
+              {/* Continuous horizontal line spanning exact node centers (12.5% to 87.5%) */}
+              <div className="absolute top-[54px] left-[12.5%] right-[12.5%] -translate-y-1/2 h-[2px] pointer-events-none" aria-hidden="true">
+                {/* Burgundy solid line from Node 1 center (0%) to current-stage marker (83.33% of span = 75% overall) */}
+                <div className="absolute left-0 right-[16.67%] top-0 h-[2px] bg-[#5C1A24] overflow-hidden">
                   <div
                     className={`h-full w-full bg-[#5C1A24] origin-left transition-transform duration-[1200ms] ease-out ${
                       isTimelineVisible ? 'scale-x-100' : 'scale-x-0'
@@ -135,8 +135,8 @@ export const AboutUs: React.FC = () => {
                   />
                 </div>
 
-                {/* Dashed coral line from current-stage marker (75%) through Node 4 to container right edge */}
-                <div className="absolute left-[75%] right-0 top-0 border-t-2 border-dashed border-[#ffb2b8]" />
+                {/* Dashed coral line from current-stage marker to Node 4 center */}
+                <div className="absolute left-[83.33%] right-0 top-0 border-t-2 border-dashed border-[#ffb2b8]" />
               </div>
 
               {/* "You are here" Marker exactly halfway between nodes 3 and 4 (at 75%) */}
@@ -389,8 +389,8 @@ export const AboutUs: React.FC = () => {
             <h2 className="font-headline-lg text-headline-lg text-[#0C0A0B] mb-2">
               The Founders
             </h2>
-            <p className="font-body text-body-md text-[#2C292A] mb-8 md:mb-12">
-              ARIA is being built by — select a founder to view their LinkedIn:
+            <p className="font-body text-body-md text-[#4A3E41] mb-8 md:mb-12">
+              Meet the four co-founders behind ARIA—select any profile to open LinkedIn.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 md:gap-4 mb-8 md:mb-12">
               {founders.map((founder) => (
@@ -407,10 +407,11 @@ export const AboutUs: React.FC = () => {
                     <img
                       src={founder.headshot}
                       alt={`Photo of ${founder.name}, ARIA co-founder`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
+                      style={founder.photoFilter ? { filter: founder.photoFilter } : undefined}
                       width="96"
                       height="96"
-                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <h3 className="font-body-lg text-body-lg font-semibold text-center text-[#0C0A0B] group-hover:text-burgundy transition-colors duration-300">
@@ -427,46 +428,6 @@ export const AboutUs: React.FC = () => {
               "We are a student-led founding team combining interests in technology, AI, product development,
               and entrepreneurship."
             </p>
-
-            {/* Website Credit */}
-            <div className="mt-12 w-fit max-w-full mx-auto bg-[#FFFFFF]/55 border border-[#5C1A24]/15 rounded-xl py-[20px] px-[28px] flex flex-col items-center text-center min-[380px]:flex-row min-[380px]:items-center min-[380px]:text-left gap-[20px]">
-              <div className="w-[76px] h-[76px] sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border border-[#5C1A24]/15">
-                <img
-                  src={websiteCredit.photo}
-                  alt={websiteCredit.name}
-                  className="w-full h-full object-cover object-[center_20%]"
-                  width="80"
-                  height="80"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="min-w-0 flex flex-col justify-center gap-[5px]">
-                <p className="font-label-sm text-label-sm text-[#5A4A4D] uppercase tracking-[0.08em] leading-[1.2]">
-                  {websiteCredit.label}
-                </p>
-                <h3 className="font-body text-[16px] md:text-[18px] font-semibold text-[#0C0A0B] leading-[1.25]">
-                  {websiteCredit.name}
-                </h3>
-                <p className="font-body text-[0.95rem] font-medium text-[#4A3E41] leading-[1.3]">
-                  {websiteCredit.note}
-                </p>
-                <div className="flex justify-center min-[380px]:justify-start">
-                  <a
-                    href={websiteCredit.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Aryaman Sharma on LinkedIn (opens in a new tab)"
-                    className="group inline-flex items-center justify-center min-[380px]:justify-start gap-1.5 min-h-[44px] px-1 -mx-1 -my-[14px] text-label-sm font-label-sm text-burgundy no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-                  >
-                    <LinkedInIcon />
-                    <span className="underline-offset-4 decoration-1 group-hover:underline group-focus-visible:underline">
-                      LinkedIn
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
       </main>

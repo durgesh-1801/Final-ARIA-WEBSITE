@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 
@@ -43,7 +44,7 @@ export const TermsOfService: React.FC = () => {
           </div>
 
           <section aria-labelledby="acceptance">
-            <h2 id="acceptance" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">1. Acceptance of Terms</h2>
+            <h2 id="acceptance" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">1. Acceptance of Terms</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
               By accessing or using the ARIA platform, website, or any associated services, you agree to be bound
               by these Terms of Service. If you do not agree to these terms, please do not use ARIA.
@@ -51,7 +52,7 @@ export const TermsOfService: React.FC = () => {
           </section>
 
           <section aria-labelledby="description">
-            <h2 id="description" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">2. Description of Service</h2>
+            <h2 id="description" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">2. Description of Service</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
               ARIA is an AI-powered personal safety platform designed to detect potential emergencies using
               real-time sensor signals (voice, motion, orientation, and contextual data) and facilitate
@@ -65,7 +66,7 @@ export const TermsOfService: React.FC = () => {
           </section>
 
           <section aria-labelledby="use">
-            <h2 id="use" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">3. Acceptable Use</h2>
+            <h2 id="use" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">3. Acceptable Use</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
               You agree to use ARIA only for lawful purposes and in a manner that does not infringe the rights
               of others. You must not:
@@ -79,7 +80,7 @@ export const TermsOfService: React.FC = () => {
           </section>
 
           <section aria-labelledby="liability">
-            <h2 id="liability" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">4. Disclaimer of Liability</h2>
+            <h2 id="liability" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">4. Disclaimer of Liability</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
               ARIA is provided "as is" without warranties of any kind. We do not guarantee that ARIA will detect
               every emergency, that emergency responses will be successful, or that the service will be available
@@ -89,18 +90,18 @@ export const TermsOfService: React.FC = () => {
           </section>
 
           <section aria-labelledby="privacy">
-            <h2 id="privacy" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">5. Privacy</h2>
+            <h2 id="privacy" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">5. Privacy</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
               Your use of ARIA is also governed by our{' '}
-              <a href="/privacy-and-safety" className="text-bronze hover:underline focus:outline-none focus:ring-1 focus:ring-primary rounded">
-                Privacy & Safety Policy
-              </a>
+              <Link to="/privacy-and-safety" className="text-bronze hover:underline focus:outline-none focus:ring-1 focus:ring-primary rounded">
+                Privacy &amp; Safety Policy
+              </Link>
               , which is incorporated by reference into these Terms.
             </p>
           </section>
 
           <section aria-labelledby="changes">
-            <h2 id="changes" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">6. Changes to These Terms</h2>
+            <h2 id="changes" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">6. Changes to These Terms</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
               We reserve the right to modify these Terms at any time. Changes will be published on this page with
               an updated date. Continued use of ARIA after changes constitutes acceptance of the revised Terms.
@@ -108,7 +109,7 @@ export const TermsOfService: React.FC = () => {
           </section>
 
           <section aria-labelledby="contact">
-            <h2 id="contact" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-margin-[76px] sm:scroll-margin-16">7. Contact</h2>
+            <h2 id="contact" className="font-headline-lg text-headline-lg text-on-surface mb-4 scroll-mt-[76px] sm:scroll-mt-16">7. Contact</h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
               For questions about these Terms, please contact us at{' '}
               <a

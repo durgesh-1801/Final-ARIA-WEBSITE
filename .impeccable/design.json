@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T09:02:00Z",
+  "title": "Design System: ARIA Safety Intelligence",
+  "extensions": {
+    "colorMeta": {
+      "burgundy": {
+        "role": "primary",
+        "displayName": "Deep Burgundy",
+        "canonical": "#5C1A24",
+        "tonalRamp": ["#20070B", "#3A0E15", "#49131C", "#5C1A24", "#7A2B37", "#A34B57", "#D48892", "#F5D9DD"]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Soft Coral",
+        "canonical": "#ffb2b8",
+        "tonalRamp": ["#4A141A", "#7A242D", "#A83B47", "#D66570", "#F08C95", "#FFB2B8", "#FFD4D7", "#FFF0F1"]
+      },
+      "bronze": {
+        "role": "secondary",
+        "displayName": "Muted Bronze",
+        "canonical": "#C8934F",
+        "tonalRamp": ["#2D1F0D", "#4E3618", "#755125", "#9E7037", "#C8934F", "#DBB27D", "#ECCFA8", "#F9EFE1"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#0C0A0B",
+        "tonalRamp": ["#0C0A0B", "#151314", "#1D1B1C", "#2C292A", "#3A2A2D", "#6F6466", "#B8B0AD", "#F2EDE9"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#F2EDE9",
+        "tonalRamp": ["#2C292A", "#4A3E41", "#6D5E62", "#96888A", "#BEB3B1", "#D8D3D0", "#EFEBE7", "#F2EDE9"]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": { "displayName": "Display Hero", "purpose": "Page hero headlines (Plus Jakarta Sans 700)." },
+      "headline-lg": { "displayName": "Headline Large", "purpose": "Primary section headings (Plus Jakarta Sans 700)." },
+      "headline-md": { "displayName": "Headline Medium", "purpose": "Wordmark and sub-level accents (Plus Jakarta Sans 700)." },
+      "body-lg": { "displayName": "Body Large", "purpose": "Lead narrative paragraphs (DM Sans 400)." },
+      "body-md": { "displayName": "Body Medium", "purpose": "Standard copy and list descriptions (DM Sans 400)." },
+      "quote": { "displayName": "Quote", "purpose": "Founder voices and editorial pull-quotes (Newsreader italic)." },
+      "label-sm": { "displayName": "Label", "purpose": "Uppercase metadata, indices, and status pills (Plus Jakarta Sans 600)." }
+    },
+    "shadows": [
+      {
+        "name": "toast-float",
+        "value": "0 14px 34px rgba(0,0,0,0.5)",
+        "purpose": "Floating status/copy toast notification only."
+      }
+    ],
+    "motion": [
+      { "name": "page-enter", "value": "350ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Subtle route entrance." },
+      { "name": "control-transition", "value": "200ms ease", "purpose": "Color and border state changes." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "contact-grid", "value": "960px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Dark)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Primary pill action on dark surfaces.",
+      "html": "<button class=\"ds-btn-primary\">See how it works</button>",
+      "css": ".ds-btn-primary { background: #5C1A24; color: #F2EDE9; padding: 12px 28px; border: none; border-radius: 9999px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 0.2s; } .ds-btn-primary:hover { background: #7A2B37; } .ds-btn-primary:focus-visible { outline: 2px solid #ffb2b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button (Dark)",
+      "kind": "button",
+      "refersTo": "button-secondary-dark",
+      "description": "Secondary outlined pill action on dark surfaces.",
+      "html": "<button class=\"ds-btn-secondary\">Partner with us</button>",
+      "css": ".ds-btn-secondary { background: transparent; color: #F2EDE9; padding: 12px 28px; border: 1px solid #3A2A2D; border-radius: 9999px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: border-color 0.2s, color 0.2s; } .ds-btn-secondary:hover { border-color: #ffb2b8; color: #ffb2b8; } .ds-btn-secondary:focus-visible { outline: 2px solid #ffb2b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Non-interactive status or technical tag (e.g., AI/ML, User-controlled).",
+      "html": "<span class=\"ds-pill\">User-controlled</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 9999px; background: rgba(73,19,28,0.6); border: 1px solid #5C1A24; color: #ffb2b8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 600; line-height: 1.2; }"
+    },
+    {
+      "name": "Disclaimer Callout",
+      "kind": "card",
+      "description": "Uniform-border notice box for safety limitations and emergency numbers.",
+      "html": "<div class=\"ds-notice\"><strong>Emergency Services Notice</strong><p>ARIA is not a replacement for emergency services. Call 112 or 181.</p></div>",
+      "css": ".ds-notice { background: rgba(73,19,28,0.5); border: 1px solid rgba(255,178,184,0.25); border-radius: 12px; padding: 24px 28px; color: #F2EDE9; font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.65; } .ds-notice strong { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 18px; display: block; margin-bottom: 6px; }"
+    },
+    {
+      "name": "Achievement Row",
+      "kind": "custom",
+      "description": "Hairline-divided milestone pairing logo, claim, and direct proof button.",
+      "html": "<div class=\"ds-ach\"><div class=\"ds-ach-logo\">LOGO</div><div><div class=\"ds-ach-cap\">Seva First 2026</div><div class=\"ds-ach-title\">First Place at District Level</div></div><button class=\"ds-ach-btn\">View proof</button></div>",
+      "css": ".ds-ach { display: grid; grid-template-columns: 120px 1fr auto; gap: 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid #3A2A2D; color: #F2EDE9; } .ds-ach-logo { background: #0C0A0B; border: 1px solid #3A2A2D; border-radius: 8px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #B8B0AD; } .ds-ach-cap { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #C8934F; font-weight: 600; margin-bottom: 4px; } .ds-ach-title { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 18px; } .ds-ach-btn { background: #0C0A0B; border: 1px solid #3A2A2D; border-radius: 9999px; color: #F2EDE9; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-ach-btn:hover { border-color: #ffb2b8; color: #ffb2b8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Calm Editorial Vigilance",
+    "overview": "ARIA is an AI-powered personal safety platform built for moments when manually unlocking a phone and pressing an SOS button is not possible. The visual system deliberately avoids both alarmist bright-red emergency clichés and generic dark-mode SaaS templates (no neon gradients, no pulsing dot badges, no icon-in-tinted-square card grids). Every page alternates calm Warm Cream editorial bands (#F2EDE9) with deep Obsidian Canvas (#0C0A0B) and Charcoal (#151314) sections.",
+    "keyCharacteristics": [
+      "High-contrast cream-and-obsidian editorial rhythm across every route",
+      "Hairline-divided lists and clean typographic grids over repetitive boxed icon cards",
+      "Honest, restrained safety communication (explicit limitations, zero-baseline charts, clickable 112 / 181 notices)",
+      "Single-family icon set (Material Symbols Outlined) paired with bundled @fontsource webfonts"
+    ],
+    "rules": [
+      { "name": "The Cream-and-Obsidian Alternation Rule", "body": "Avoid stacking two identical full-bleed dark bands with no border or tone shift; alternate #F2EDE9 editorial anchors with #0C0A0B / #151314 separated by 1px #3A2A2D hairlines.", "section": "colors" },
+      { "name": "The No-Faux-Alarm Rule", "body": "Reserve #ffb2b8 and #49131C notices for genuine safety disclaimers, active states, and escalation outcomes—never alarmist bright red or glowing zero-offset halos.", "section": "colors" },
+      { "name": "The Tabular Data Rule", "body": "Apply tabular-nums on every metric (4,41,534), chart axis tick, step counter, and lightbox index (1 / 7).", "section": "typography" },
+      { "name": "The Full-Border Callout Rule", "body": "Rounded notice/disclaimer panels (rounded-xl) use a full uniform 1px border (border border-[#FFB2B8]/25) instead of thick one-sided border-l-4 bars, preventing curved bracket-shaped corner artifacts.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use semantic Tailwind tokens (bg-canvas, bg-card-dark, border-card-border, text-cream, text-coral, text-bronze) or the exact documented hex values from this file's frontmatter.",
+      "Do keep borderRadius.full strictly at 9999px so circular avatars and pill CTAs stay geometrically true.",
+      "Do pair every achievement claim directly with its matching certificate or team photo (proofImage + descriptive proofAlt).",
+      "Do include clickable tel:112 and tel:181 emergency links on disclaimers, footer safety notes, and contact pages.",
+      "Do maintain >=44px touch targets, visible #FFB2B8 focus rings, <main id=\"main-content\"> landmarks, and per-route document.title values.",
+      "Do start non-interactive content visible at opacity: 1 (never hide entire sections behind scroll-reveal opacity: 0).",
+      "Do honor prefers-reduced-motion across animations and transitions."
+    ],
+    "donts": [
+      "Don't build pages out of repeated dark boxes containing Material Symbols icons inside tinted rounded squares.",
+      "Don't leave orphaned 3+2, 2-2-1, or 4+3 grids—choose balanced layouts (2x2, 3-up, 4-up, or hairline-divided lists).",
+      "Don't add hover:-translate-y-4 leaps or tabIndex={0} focus stops to non-clickable cards.",
+      "Don't apply md:whitespace-nowrap to prose sentences or long emails that can overflow narrow viewports.",
+      "Don't show faux toggle switches for permissions users can only change in OS settings.",
+      "Don't use one-sided thick border-l-4 borders on rounded containers.",
+      "Don't place decorative watermarks behind headline copy without clean separation or feathering.",
+      "Don't claim perfection or present ARIA as a replacement for emergency responders."
+    ]
+  }
+}

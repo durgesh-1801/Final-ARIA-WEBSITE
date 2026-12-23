@@ -61,22 +61,30 @@ export default {
         "on-secondary-fixed-variant": "#72333b",
         "on-surface-variant": "#d9c1c1",
         "on-error-container": "#ffdad6",
-        // Extended custom colors used in individual pages
+        // Extended custom colors used across the live site
         "cream": "#F2EDE9",
+        "canvas": "#0C0A0B",
+        "card-dark": "#161213",
+        "card-border": "#3A2A2D",
+        "wine": "#49131C",
         "burgundy-light": "#7A2B37",
         "burgundy-deep": "#3A0E15",
         "burgundy": "#5C1A24",
+        "coral-soft": "#FFB4B4",
+        "stone-body": "#D8D3D0",
+        "stone-muted": "#B8B0AD",
+        "espresso-body": "#4A3E41",
         "warm-gray": "#EFEBE7",
         "bronze": "var(--bronze)",
         "bronze-divider": "var(--bronze-divider)"
       },
       borderRadius: {
-        "DEFAULT": "0.125rem",
         "sm": "0.125rem",
+        "DEFAULT": "0.25rem",
         "md": "0.375rem",
-        "lg": "0.25rem",
-        "xl": "0.5rem",
-        "full": "0.75rem"
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
       },
       spacing: {
         "base": "8px",

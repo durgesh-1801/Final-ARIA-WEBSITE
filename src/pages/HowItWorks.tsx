@@ -1,469 +1,327 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Toast } from '../components/Toast';
 import { AriaWorkflowAnimation } from '../components/AriaWorkflowAnimation';
 
-interface ExplainerCardProps {
-  icon: string;
-  title: string;
-  tag?: string;
-  desc: string;
-  variant?: 'input' | 'outcome';
-  delay?: number;
-}
-
-const ExplainerCard: React.FC<ExplainerCardProps> = React.memo(
-  ({ icon, title, tag, desc, variant = 'input', delay = 0 }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
-    const [reducedMotion, setReducedMotion] = useState(false);
-
-    useEffect(() => {
-      const el = ref.current;
-      if (!el) return;
-
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (mediaQuery.matches) {
-        setReducedMotion(true);
-        setVisible(true);
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.12 }
-      );
-      observer.observe(el);
-      return () => observer.disconnect();
-    }, []);
-
-    const isOutcome = variant === 'outcome';
-
-    return (
-      <div
-        ref={ref}
-        className={`h-full ${reducedMotion
-          ? 'opacity-100 translate-y-0'
-          : `transition-[opacity,transform] duration-[400ms] ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`
-          }`}
-        style={reducedMotion ? undefined : { transitionDelay: `${delay}ms` }}
-      >
-        <div
-          tabIndex={0}
-          className={`h-full rounded-[16px] p-6 transition-[transform,border-color,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB4B4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151314] ${isOutcome
-            ? 'bg-[#49131C] border border-[#3A2A2D] border-l-4 border-l-[#FFB4B4] flex flex-col justify-center hover:-translate-y-1 hover:border-[#FFB4B4]/40 hover:border-l-[#FFB4B4] hover:shadow-[0_12px_28px_rgba(92,26,36,0.45)]'
-            : 'bg-[#161213] border border-[#3A2A2D] flex flex-col hover:-translate-y-1 hover:border-[#FFB4B4]/40 hover:shadow-[0_12px_28px_rgba(92,26,36,0.35)]'
-            }`}
-        >
-          <div className="flex flex-wrap justify-between items-center gap-2">
-            <div className="w-12 h-12 bg-[#5C1A24]/20 rounded-xl flex items-center justify-center flex-shrink-0">
-              <span
-                className="material-symbols-outlined text-bronze !text-[24px] leading-none"
-                aria-hidden="true"
-              >
-                {icon}
-              </span>
-            </div>
-            {tag && (
-              <span className="font-heading font-semibold text-[12px] leading-none whitespace-nowrap px-[10px] py-[4px] rounded-[9999px] bg-[#5C1A24]/25 text-bronze border border-[color:color-mix(in_srgb,var(--bronze)_40%,transparent)]">
-                {tag}
-              </span>
-            )}
-          </div>
-          <h3
-            className={`font-heading font-semibold text-[#F2EDE9] mt-4 tracking-normal leading-snug ${isOutcome ? 'text-[22px]' : 'text-[20px]'
-              }`}
-          >
-            {title}
-          </h3>
-          <p
-            className={`font-body text-[#D8D3D0] leading-[1.6] mt-2 ${isOutcome ? 'text-[15px] md:text-[17px]' : 'text-[15px] md:text-[16px]'
-              }`}
-          >
-            {desc}
-          </p>
-        </div>
-      </div>
-    );
-  }
-);
-
-ExplainerCard.displayName = 'ExplainerCard';
-
 const STAGE_CHIPS = ['Detect', 'Understand', 'Assess', 'Alert', 'Assist'] as const;
 
-interface ScenarioCardProps {
-  icon: string;
-  title: string;
-  situation: string;
-  designedTo: string;
-  number: number;
-  variant?: 'personal' | 'neutral';
-  delay?: number;
-}
+const inputCards = [
+  {
+    title: 'Voice Analysis',
+    tag: 'AI/ML',
+    desc: 'Analyzes permitted audio for potential distress signals, SOS phrases, or abnormal vocal patterns.',
+  },
+  {
+    title: 'Motion Detection',
+    tag: 'Rule-based (V1)',
+    desc: "Uses the phone's accelerometer to flag unusual motion, sudden acceleration, or impact-like movement.",
+  },
+  {
+    title: 'Rotation Detection',
+    tag: 'Rule-based (V1)',
+    desc: 'Uses the built-in gyroscope to flag sudden rotation or abrupt orientation changes.',
+  },
+  {
+    title: 'Contextual Signals',
+    tag: undefined,
+    desc: 'Considers user interaction, device state, recent sensor activity, and location where permitted.',
+  },
+];
 
-const ScenarioCard: React.FC<ScenarioCardProps> = React.memo(
-  ({ icon, title, situation, designedTo, number, variant = 'neutral', delay = 0 }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(false);
-    const [reducedMotion, setReducedMotion] = useState(false);
+const scenarios = [
+  {
+    title: 'Personal Safety',
+    situation: 'Walking alone at night or through an unfamiliar area.',
+    designedTo: "Monitor voice, motion, and context in the background, ask 'Are you safe?', and escalate if there is no response.",
+    featured: true,
+  },
+  {
+    title: 'Campus & Institutions',
+    situation: 'A student needing assistance across a large campus.',
+    designedTo: 'Share incident context with authorized campus security where pilot integrations are available.',
+    featured: false,
+  },
+  {
+    title: 'Organizations',
+    situation: 'Lone workers or staff operating in higher-risk environments.',
+    designedTo: 'Alert designated contacts quickly and keep a clear incident record for follow-up.',
+    featured: false,
+  },
+  {
+    title: 'Public Safety',
+    situation: 'Responders arriving with little situational context.',
+    designedTo: 'Provide structured incident details to authorized dashboards where integrations exist.',
+    featured: false,
+  },
+] as const;
 
-    useEffect(() => {
-      const el = ref.current;
-      if (!el) return;
-
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (mediaQuery.matches) {
-        setReducedMotion(true);
-        setVisible(true);
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(el);
-      return () => observer.disconnect();
-    }, []);
-
-    const isPersonal = variant === 'personal';
-
-    return (
-      <div
-        ref={ref}
-        className={`h-full min-w-0 ${reducedMotion
-          ? 'opacity-100 translate-y-0'
-          : `transition-[opacity,transform] duration-[400ms] ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`
-          }`}
-        style={reducedMotion ? undefined : { transitionDelay: `${delay}ms` }}
-        tabIndex={0}
-      >
-        <div className={`relative h-full rounded-[16px] p-6 sm:p-[28px] border border-[#3A2A2D] transition-transform duration-400 hover:-translate-y-4 hover:border-[#FFB4B4]/40 hover:shadow-[0_12px_28px_rgba(92,26,36,0.35)] focus-visible:-translate-y-4 focus-visible:border-[#FFB4B4]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24]/40 focus-visible:ring-offset-4 focus-visible:ring-offset-[#161213] ${isPersonal ? 'border-t-3 border-t-[#FFB4B4] bg-[#49131C]/40' : 'bg-[#161213]'}`}>
-          <div className="flex items-center justify-between gap-4 mb-3">
-            <div className="w-14 h-14 bg-[#5C1A24]/25 rounded-xl flex items-center justify-center flex-shrink-0">
-              <span className="material-symbols-outlined text-bronze text-[28px] leading-none" aria-hidden="true">{icon}</span>
-            </div>
-            <span className="font-heading font-semibold text-[13px] text-bronze leading-none">{`0${number}`}</span>
-          </div>
-          <h3 className="font-heading font-semibold text-[22px] tracking-normal text-[#F2EDE9] mt-[16px] mb-3 leading-snug">{title}</h3>
-          <p className="font-heading font-semibold text-[12px] tracking-[0.12em] uppercase text-bronze mb-2">
-            WHO IT'S FOR
-          </p>
-          <p className="font-body text-[15px] md:text-[17px] text-[#F2EDE9] mb-5 leading-relaxed">{situation}</p>
-          <div className="border-t border-bronze-divider my-4" />
-          <p className="font-heading font-semibold text-[12px] tracking-[0.12em] uppercase text-bronze mb-2">
-            HOW ARIA IS DESIGNED TO HELP
-          </p>
-          <p className="font-body text-[15px] md:text-[17px] text-[#D8D3D0] leading-[1.6] mb-0">{designedTo}</p>
-        </div>
-      </div>
-    );
-  }
-);
-
-ScenarioCard.displayName = 'ScenarioCard';
+const faqs = [
+  {
+    q: 'What happens if the user cannot tap Cancel on the check-in?',
+    a: 'If the check-in receives no response before the countdown ends, ARIA escalates automatically—creating an incident and alerting trusted contacts where permissions and network allow.',
+  },
+  {
+    q: 'Does ARIA record audio continuously?',
+    a: 'ARIA follows a data-minimization approach: raw audio and precise location retention are kept minimal, and permissions remain under user control in device settings.',
+  },
+  {
+    q: 'What is the current stage of the product?',
+    a: 'ARIA is a working MVP moving toward pilot deployment. The scenarios shown on this page describe intended behavior rather than active city-wide deployments.',
+  },
+  {
+    q: 'Does ARIA replace 112 or emergency responders?',
+    a: 'No. ARIA is an assistance layer only. In an immediate emergency, call 112 (national emergency number) or 181 (Women Helpline).',
+  },
+];
 
 export const HowItWorks: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [reduceMotion, setReduceMotion] = useState(false);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduceMotion(mq.matches);
-    const onChange = () => setReduceMotion(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  // Fix #9: Replace alert() with non-blocking toast
   const handleShare = useCallback(() => {
     if (navigator.share) {
       navigator.share({
-        title: 'ARIA - Intelligent Safety Platform',
+        title: 'ARIA — How It Works',
         text: 'Learn how ARIA uses AI and signal fusion for emergency response.',
         url: window.location.href,
-      }).catch(() => {
-        // User cancelled share — no action needed
-      });
+      }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href).then(() => {
-        setToastMessage('Link copied to clipboard!');
+        setToastMessage('Link copied to clipboard.');
       }).catch(() => {
-        setToastMessage('Could not copy link. Please copy it from the address bar.');
+        setToastMessage('Could not copy link. Copy it from the address bar.');
       });
     }
   }, []);
 
-  const inputCards = [
-    { icon: 'graphic_eq', title: 'Voice Analysis', tag: 'AI/ML', desc: 'An AI/ML module analyzes audio for potential distress signals, SOS phrases, or abnormal vocal patterns.' },
-    { icon: 'directions_run', title: 'Motion Detection', tag: 'Rule-based (V1)', desc: 'Uses the phone\'s built-in accelerometer to flag unusual motion, sudden acceleration, or impact-like movement.' },
-    { icon: '360', title: 'Rotation Detection', tag: 'Rule-based (V1)', desc: 'Uses the built-in gyroscope to flag sudden rotation or orientation changes.' },
-    { icon: 'radar', title: 'Contextual Signals', tag: undefined, desc: 'Considers user interaction, device state, recent sensor activity, and location when permission is granted.' },
-  ];
-
-  const fusionCard = { icon: 'hub', title: 'Risk Fusion', desc: 'Combines voice, motion, rotation, and context into one confidence-based risk score, so no single sensor decides alone. This helps reduce false alarms.' };
-
-  const decisionCard = { icon: 'gavel', title: 'Decision Engine', desc: 'Chooses the response: keep monitoring, ask the user \'Are you safe?\', or create an incident and begin alerting.' };
-
-  const scenarios = [
-    {
-      icon: 'person',
-      title: 'Personal Safety',
-      situation: 'Walking alone at night or through an unfamiliar area.',
-      designedTo: "Monitor voice, motion, and context in the background, and ask 'Are you safe?' before alerting trusted contacts.",
-      variant: 'personal',
-    },
-    {
-      icon: 'school',
-      title: 'Campus / Institutions',
-      situation: 'A student who needs help on a large campus.',
-      designedTo: 'Share incident context with authorized campus security where available.',
-    },
-    {
-      icon: 'business',
-      title: 'Organizations',
-      situation: 'Lone workers or staff in high-risk environments.',
-      designedTo: 'Alert designated contacts quickly and keep an incident record for follow-up.',
-    },
-    {
-      icon: 'local_police',
-      title: 'Public Safety',
-      situation: 'Responders who arrive with little context.',
-      designedTo: 'Share incident details with authorized response dashboards where available.',
-    },
-  ] as const;
-
   return (
-    <div className="antialiased bg-background text-on-background min-h-screen flex flex-col font-body-md">
-      {/* Fix #12, #14: Shared Navbar with dynamic active state */}
+    <div className="antialiased bg-[#151314] text-[#F2EDE9] min-h-screen flex flex-col font-body-md">
       <Navbar />
 
-      {/* Fix #9: Toast notification */}
       {toastMessage && (
         <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
       )}
 
-      {/* Page Header */}
-      <section className="bg-cream-section relative pt-12 lg:pt-[64px] pb-0 px-5 sm:px-6 lg:px-10 text-center">
-        <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(circle,_rgba(92,26,36,0.10)_0%_,_transparent_70%)]" aria-hidden="true"></div>
-        <div className="max-w-[1200px] mx-auto relative z-10">
-          <span className="font-label-caps text-label-caps tracking-[0.2em] text-primary-container dark:text-bronze mb-4 md:mb-6 block">
-            THE TECHNOLOGY
-          </span>
-          <h1 className="font-display-hero text-[clamp(2rem,8vw,3rem)] lg:text-display-hero text-[#0C0A0B] dark:text-on-background mb-6 md:mb-8">
-            How ARIA Works
-          </h1>
-          <p className="font-body text-xl md:text-2xl leading-relaxed text-[#2C292A] dark:text-on-surface-variant max-w-3xl mx-auto mb-6">
-            ARIA continuously reads multiple real-time signals, fuses them into a single risk picture, and decides
-            in seconds whether and how to act
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-[12px]">
-            {STAGE_CHIPS.map((stage, idx) => (
-              <React.Fragment key={stage}>
-                <span className="font-heading font-medium text-[14px] leading-none px-4 py-2 rounded-[9999px] border border-[#7A2B37]/70 bg-[#5C1A24]/20 text-[#F2EDE9]">
-                  {stage}
-                </span>
-                {idx < STAGE_CHIPS.length - 1 && (
-                  <svg
-                    width="18"
-                    height="12"
-                    viewBox="0 0 18 12"
-                    fill="none"
-                    className="hidden md:inline-block text-bronze flex-shrink-0"
-                    aria-hidden="true"
-                  >
-                    <line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M11.5 2.5L15.5 6L11.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </React.Fragment>
-            ))}
+      <main id="main-content" className="flex-grow">
+        {/* Page Header */}
+        <section className="bg-[#F2EDE9] text-[#0C0A0B] pt-14 lg:pt-20 pb-14 lg:pb-16 px-5 sm:px-6 lg:px-10 text-center">
+          <div className="max-w-[960px] mx-auto">
+            <h1 className="font-heading font-bold tracking-[-0.025em] text-[clamp(2.1rem,6vw,3.5rem)] leading-[1.1] text-[#0C0A0B] mb-5">
+              How ARIA Works
+            </h1>
+            <p className="font-body text-[17px] md:text-[21px] leading-[1.6] text-[#4A3E41] max-w-[60ch] mx-auto mb-8">
+              ARIA reads multiple real-time signals, fuses them into a single risk picture, and decides in seconds whether and how to act.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {STAGE_CHIPS.map((stage, idx) => (
+                <React.Fragment key={stage}>
+                  <span className="font-heading font-semibold text-[13px] sm:text-[14px] leading-none px-4 py-2 rounded-full border border-[#5C1A24]/30 bg-[#FFFFFF]/70 text-[#5C1A24]">
+                    {stage}
+                  </span>
+                  {idx < STAGE_CHIPS.length - 1 && (
+                    <span className="hidden md:inline-block text-[#5C1A24]/50 text-[15px]" aria-hidden="true">
+                      →
+                    </span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Signal Explainer Cards */}
-      <section className="bg-cream-section pt-12 pb-12 lg:pt-[56px] lg:pb-[80px] px-5 sm:px-6 lg:px-10">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr_1fr] gap-6 lg:gap-12 items-stretch">
-            {/* Inputs Group */}
-            <div className="min-w-0 flex flex-col">
-              <div className="font-heading font-semibold text-[13px] tracking-[0.12em] uppercase text-bronze mb-4">
-                INPUTS
+        {/* Architecture Flow — clean hairline hierarchy instead of bulky empty boxes */}
+        <section className="bg-[#151314] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 border-b border-[#3A2A2D]/60">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1fr] gap-10 lg:gap-12 items-start">
+              {/* Inputs */}
+              <div className="min-w-0">
+                <p className="font-heading font-semibold text-[12px] tracking-[0.12em] uppercase text-[#C8934F] pb-3 border-b border-[#3A2A2D]">
+                  Inputs
+                </p>
+                <div className="divide-y divide-[#3A2A2D]/70">
+                  {inputCards.map((card) => (
+                    <div key={card.title} className="py-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <h2 className="font-heading font-semibold text-[18px] text-[#F2EDE9]">
+                          {card.title}
+                        </h2>
+                        {card.tag && (
+                          <span className="font-heading font-medium text-[11.5px] leading-none whitespace-nowrap px-2.5 py-1 rounded-full bg-[#49131C]/60 text-[#FFB2B8] border border-[#5C1A24]">
+                            {card.tag}
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-body text-[15px] text-[#D8D3D0] leading-[1.6]">
+                        {card.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="relative flex-1 grid grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr gap-4">
-                {inputCards.map((card, index) => (
-                  <ExplainerCard key={card.title} {...card} variant="input" delay={index * 80} />
-                ))}
-                {/* Desktop Connector 1 */}
-                <div
-                  className="hidden lg:flex items-center justify-center absolute -right-12 top-0 bottom-0 w-12 pointer-events-none"
-                  aria-hidden="true"
-                >
-                  <svg width="32" height="16" viewBox="0 0 32 16" fill="none" className="text-bronze">
-                    <line x1="2" y1="8" x2="24" y2="8" stroke="currentColor" strokeWidth="1.75" strokeDasharray="3 3" strokeLinecap="round" />
-                    <path d="M22 3L29 8L22 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+
+              {/* Fusion */}
+              <div className="min-w-0">
+                <p className="font-heading font-semibold text-[12px] tracking-[0.12em] uppercase text-[#C8934F] pb-3 border-b border-[#3A2A2D]">
+                  Fusion
+                </p>
+                <div className="mt-5 rounded-xl bg-[#49131C]/45 border border-[#FFB2B8]/25 p-6">
+                  <h2 className="font-heading font-semibold text-[21px] text-[#F2EDE9] mb-3">
+                    Risk Fusion
+                  </h2>
+                  <p className="font-body text-[15.5px] text-[#F2EDE9]/90 leading-[1.65]">
+                    Combines voice, motion, rotation, and context into one confidence-based risk score so no single sensor decides alone—helping reduce false alarms.
+                  </p>
+                </div>
+              </div>
+
+              {/* Decision */}
+              <div className="min-w-0">
+                <p className="font-heading font-semibold text-[12px] tracking-[0.12em] uppercase text-[#C8934F] pb-3 border-b border-[#3A2A2D]">
+                  Decision
+                </p>
+                <div className="mt-5 rounded-xl bg-[#49131C]/45 border border-[#FFB2B8]/25 p-6">
+                  <h2 className="font-heading font-semibold text-[21px] text-[#F2EDE9] mb-3">
+                    Decision Engine
+                  </h2>
+                  <p className="font-body text-[15.5px] text-[#F2EDE9]/90 leading-[1.65]">
+                    Chooses the next step: keep monitoring, ask &ldquo;Are you safe?&rdquo; with an escalation countdown, or create an incident and alert trusted contacts.
+                  </p>
                 </div>
               </div>
             </div>
-
-            {/* Mobile Downward Connector 1 */}
-            <div className="lg:hidden flex items-center justify-center py-1" aria-hidden="true">
-              <svg width="16" height="28" viewBox="0 0 16 28" fill="none" className="text-bronze">
-                <line x1="8" y1="2" x2="8" y2="20" stroke="currentColor" strokeWidth="1.75" strokeDasharray="3 3" strokeLinecap="round" />
-                <path d="M3 18L8 25L13 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-
-            {/* Fusion Group */}
-            <div className="min-w-0 flex flex-col">
-              <div className="font-heading font-semibold text-[13px] tracking-[0.12em] uppercase text-bronze mb-4">
-                FUSION
-              </div>
-              <div className="relative flex-1">
-                <ExplainerCard {...fusionCard} variant="outcome" delay={320} />
-                {/* Desktop Connector 2 */}
-                <div
-                  className="hidden lg:flex items-center justify-center absolute -right-12 top-0 bottom-0 w-12 pointer-events-none"
-                  aria-hidden="true"
-                >
-                  <svg width="32" height="16" viewBox="0 0 32 16" fill="none" className="text-bronze">
-                    <line x1="2" y1="8" x2="24" y2="8" stroke="currentColor" strokeWidth="1.75" strokeDasharray="3 3" strokeLinecap="round" />
-                    <path d="M22 3L29 8L22 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile Downward Connector 2 */}
-            <div className="lg:hidden flex items-center justify-center py-1" aria-hidden="true">
-              <svg width="16" height="28" viewBox="0 0 16 28" fill="none" className="text-bronze">
-                <line x1="8" y1="2" x2="8" y2="20" stroke="currentColor" strokeWidth="1.75" strokeDasharray="3 3" strokeLinecap="round" />
-                <path d="M3 18L8 25L13 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-
-            {/* Decision Group */}
-            <div className="min-w-0 flex flex-col">
-              <div className="font-heading font-semibold text-[13px] tracking-[0.12em] uppercase text-bronze mb-4">
-                DECISION
-              </div>
-              <div className="flex-1">
-                <ExplainerCard {...decisionCard} variant="outcome" delay={400} />
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* From Signal to Action Bridge */}
-      <section className="bg-cream-section py-12 lg:py-16 px-5 sm:px-6 lg:px-10 border-y border-outline/10">
-        <div className="max-w-[1200px] mx-auto text-center">
-          <h2 className="font-headline-lg text-headline-lg text-[#0C0A0B] dark:text-on-background mb-6">
-            From Signals to a Decision — In Seconds
-          </h2>
-          <p className="font-body text-[15px] md:text-lg text-[#2C292A] dark:text-on-surface-variant mb-8 md:mb-12">
-            The raw data captured by our sensors undergoes immediate processing through our five-stage intelligent workflow.
-          </p>
-          <div className="w-full max-w-[1200px] mx-auto mt-8 md:mt-12 text-left">
+        {/* Interactive Simulation */}
+        <section className="bg-[#0C0A0B] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 border-b border-[#3A2A2D]/60">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-8 lg:mb-10">
+              <h2 className="font-heading font-bold tracking-[-0.02em] text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#F2EDE9] mb-3">
+                From Signals to a Decision — In Seconds
+              </h2>
+              <p className="font-body text-[15.5px] md:text-[17px] text-[#D8D3D0] leading-[1.6]">
+                Select any scenario below to inspect how ARIA responds across normal activity, uncertain cues, and high-risk escalation.
+              </p>
+            </div>
             <AriaWorkflowAnimation />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Use Cases */}
-      <section className="bg-cream-section py-12 lg:py-24 px-5 sm:px-6 lg:px-10">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-headline-lg text-headline-lg text-[#0C0A0B] dark:text-on-background mb-2 md:mb-3 text-center">
-            Built for Every Scenario
-          </h2>
-          <p className="font-heading font-medium text-[14px] text-[#D8D3D0] mb-8 md:mb-12 text-center">
-            Designed-for scenarios, not live deployments.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {scenarios.map((scenario, index) => (
-              <ScenarioCard key={scenario.title} {...scenario} number={index + 1} delay={index * 80} />
-            ))}
+        {/* Target Scenarios — editorial 2x2 grid with hairline separation, no -translate-y-4 jump */}
+        <section className="bg-[#151314] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 border-b border-[#3A2A2D]/60">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="max-w-2xl mb-10">
+              <h2 className="font-heading font-bold tracking-[-0.02em] text-[clamp(1.75rem,3.5vw,2.5rem)] text-[#F2EDE9] mb-2">
+                Intended Use Cases
+              </h2>
+              <p className="font-body text-[15px] text-[#B8B0AD]">
+                Target scenarios we are designing and validating for—not live deployments.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {scenarios.map((scenario, index) => (
+                <article
+                  key={scenario.title}
+                  className={`rounded-xl p-6 sm:p-8 border transition-colors duration-200 ${
+                    scenario.featured
+                      ? 'bg-[#49131C]/35 border-[#FFB2B8]/30'
+                      : 'bg-[#161213] border-[#3A2A2D]'
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-4 mb-4">
+                    <h3 className="font-heading font-semibold text-[21px] text-[#F2EDE9]">
+                      {scenario.title}
+                    </h3>
+                    <span className="font-heading text-[12px] font-semibold tabular-nums text-[#C8934F]">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="font-heading font-semibold text-[11.5px] tracking-[0.1em] uppercase text-[#B8B0AD] mb-1.5">
+                    Situation
+                  </p>
+                  <p className="font-body text-[15.5px] text-[#F2EDE9] leading-[1.6] mb-4">
+                    {scenario.situation}
+                  </p>
+                  <div className="border-t border-[#3A2A2D]/80 my-4" />
+                  <p className="font-heading font-semibold text-[11.5px] tracking-[0.1em] uppercase text-[#C8934F] mb-1.5">
+                    How ARIA Helps
+                  </p>
+                  <p className="font-body text-[15.5px] text-[#D8D3D0] leading-[1.6]">
+                    {scenario.designedTo}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Technical Overview Strip */}
-      <section className="bg-[#0C0A0B] py-12 lg:py-[56px] border-t border-[#5C1A24]/30 px-5 sm:px-6 lg:px-10 text-center">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col items-center">
-            <h2 className="font-heading font-semibold text-[24px] text-[#F2EDE9] leading-snug text-center">
-              Want the technical details?
+        {/* Pilot Readiness FAQ */}
+        <section className="bg-[#0C0A0B] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 border-b border-[#3A2A2D]/60">
+          <div className="max-w-[900px] mx-auto">
+            <h2 className="font-heading font-bold tracking-[-0.02em] text-[clamp(1.65rem,3vw,2.25rem)] text-[#F2EDE9] mb-8">
+              Common Questions
             </h2>
-            <p className="mt-3 font-body text-[15px] md:text-[17px] text-[#D8D3D0] max-w-[640px] leading-relaxed text-center text-balance">
-              See the architecture, signal flow, and design decisions behind ARIA.
-            </p>
-            <Link
-              to="/privacy-and-safety"
-              className="mt-8 w-full max-w-[360px] sm:w-auto inline-flex items-center justify-center gap-[10px] min-h-[48px] px-[24px] py-[14px] rounded-[9999px] border border-[#F2EDE9]/60 bg-transparent text-[#F2EDE9] font-heading font-semibold text-[16px] transition-[border-color,color,background-color] duration-200 ease-out hover:border-[#FFB4B4] hover:text-[#FFB4B4] hover:bg-[#5C1A24]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB4B4] focus-visible:ring-offset-3 focus-visible:ring-offset-[#0C0A0B] cursor-pointer"
-            >
-              Read our Technical Overview
-              <span className={`material-symbols-outlined text-[#F2EDE9] text-[20px] leading-none transition-transform duration-200 ease-out ${reduceMotion ? '' : 'hover:translate-x-[4px]'}`} aria-hidden="true">arrow_forward</span>
-            </Link>
+            <dl className="divide-y divide-[#3A2A2D]">
+              {faqs.map((item) => (
+                <div key={item.q} className="py-6 first:pt-0">
+                  <dt className="font-heading font-semibold text-[17px] md:text-[18px] text-[#F2EDE9] mb-2">
+                    {item.q}
+                  </dt>
+                  <dd className="font-body text-[15.5px] text-[#D8D3D0] leading-[1.65] max-w-[68ch]">
+                    {item.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 pt-6 border-t border-[#3A2A2D]">
+              <Link
+                to="/privacy-and-safety"
+                className="inline-flex items-center gap-2 min-h-[44px] font-heading font-semibold text-[15px] text-[#FFB2B8] hover:text-[#F2EDE9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] rounded"
+              >
+                Read Privacy &amp; Safety details
+                <span className="material-symbols-outlined !text-[18px] leading-none" aria-hidden="true">arrow_forward</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Final CTA */}
-      <section className="bg-[#F2EDE9] text-[#0C0A0B] py-12 lg:py-14 px-5 sm:px-6 lg:px-10 text-center">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-heading font-bold leading-[1.2] text-center mb-[24px] text-balance" style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)' }}>
-            Help Us Build the Future<br />
-            <span className="text-[#5C1A24]">of Emergency Response</span>
-          </h2>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <Link
-              to="/partner-with-us"
-              className="w-full max-w-[360px] sm:w-auto bg-[#5C1A24] text-[#F2EDE9] font-heading font-semibold text-[16px] px-7 min-h-[48px] sm:min-w-[180px] rounded-full inline-flex items-center justify-center hover:bg-[#49131C] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24] focus-visible:ring-offset-3 focus-visible:ring-offset-[#F2EDE9] cursor-pointer"
+        {/* Final CTA */}
+        <section className="bg-[#F2EDE9] text-[#0C0A0B] py-14 lg:py-16 px-5 sm:px-6 lg:px-10 text-center">
+          <div className="max-w-[900px] mx-auto">
+            <h2 className="font-heading font-bold leading-[1.18] mb-6 text-balance text-[clamp(1.75rem,3.4vw,2.75rem)]">
+              Help us build the future{' '}
+              <span className="text-[#5C1A24]">of emergency response.</span>
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              <Link
+                to="/partner-with-us"
+                className="w-full sm:w-auto bg-[#5C1A24] text-[#F2EDE9] font-heading font-semibold text-[15px] px-7 min-h-[48px] rounded-full inline-flex items-center justify-center hover:bg-[#49131C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EDE9]"
+              >
+                Partner with us
+              </Link>
+              <Link
+                to="/partner-with-us#contact"
+                className="w-full sm:w-auto border border-[#5C1A24] text-[#5C1A24] font-heading font-semibold text-[15px] px-7 min-h-[48px] rounded-full inline-flex items-center justify-center hover:bg-[#5C1A24]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EDE9]"
+              >
+                Contact the team
+              </Link>
+            </div>
+            <button
+              type="button"
+              onClick={handleShare}
+              title="Share this page"
+              aria-label="Share ARIA How It Works page"
+              className="inline-flex items-center justify-center gap-2 mt-6 min-h-[44px] px-4 rounded-full font-heading font-medium text-[14px] text-[#4A3E41] hover:bg-[#5C1A24]/10 hover:text-[#5C1A24] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24]"
             >
-              Partner With Us
-            </Link>
-            <Link
-              to="/partner-with-us"
-              className="w-full max-w-[360px] sm:w-auto border border-[#5C1A24] text-[#5C1A24] bg-transparent font-heading font-semibold text-[16px] px-7 min-h-[48px] sm:min-w-[180px] rounded-full inline-flex items-center justify-center hover:bg-[#5C1A24]/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24] focus-visible:ring-offset-3 focus-visible:ring-offset-[#F2EDE9] cursor-pointer"
-            >
-              Contact the Team
-            </Link>
+              <span className="material-symbols-outlined !text-[18px] leading-none" aria-hidden="true">share</span>
+              Share this page
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleShare}
-            title="Share this page"
-            aria-label="Share ARIA How It Works page"
-            className="inline-flex items-center justify-center gap-2 mt-6 min-h-[44px] px-[16px] py-[8px] rounded-[9999px] bg-transparent border-transparent font-heading font-medium text-[15px] leading-none text-[#5A4A4D] hover:bg-[#5C1A24]/8 hover:text-[#5C1A24] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5C1A24] focus-visible:ring-offset-3 focus-visible:ring-offset-[#F2EDE9] cursor-pointer"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="block shrink-0 w-[18px] h-[18px] text-current transition-colors duration-200" aria-hidden="true">
-              <path d="M4 12v8c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2v-8" />
-              <polyline points="16 6 12 2 8 6" />
-              <line x1="12" y1="2" x2="12" y2="15" />
-            </svg>
-            Share this page
-          </button>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Fix #13: Shared Footer */}
       <Footer />
     </div>
   );

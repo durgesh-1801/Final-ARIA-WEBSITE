@@ -1,11 +1,9 @@
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 
 interface NavbarProps {
-  /** Optional override for the "Partner With Us" CTA button behavior.
-   *  When provided, clicking the button calls this function (e.g., scrollToContact).
-   *  When omitted, it renders as a Link to /partner-with-us. */
+  /** Optional override for the "Partner With Us" CTA button behavior. */
   onPartnerClick?: () => void;
 }
 
@@ -16,7 +14,6 @@ export interface NavLinkItem {
 }
 
 export const navLinks: NavLinkItem[] = [
-  { name: 'Home', path: '/' },
   { name: 'Our Mission', path: '/our-mission' },
   { name: 'How It Works', path: '/how-it-works' },
   { name: 'Privacy & Safety', shortName: 'Privacy', path: '/privacy-and-safety' },
@@ -24,76 +21,86 @@ export const navLinks: NavLinkItem[] = [
   { name: 'About Us', path: '/about' },
 ];
 
-/** Shared top navigation bar used across all pages.
- *  Desktop links appear from `xl` (1280px) up; below that the drawer is used so
- *  links never wrap or crowd on tablets and smaller laptops. */
+/** Shared top navigation bar across all pages.
+ *  Desktop links show from `lg` (1024px) up with crisp single-line labels. */
 export const Navbar: React.FC<NavbarProps> = ({ onPartnerClick }) => {
   const { isMobileMenuOpen, toggleMobileMenu } = useApp();
+  const { pathname } = useLocation();
+  const isPartnerPage = pathname === '/partner-with-us';
 
   return (
     <nav
       aria-label="Main Navigation"
-      className="sticky top-0 w-full z-50 bg-background border-b border-outline-variant/30 shadow-sm min-h-[76px] sm:min-h-[64px] pt-[env(safe-area-inset-top)]"
+      className="sticky top-0 w-full z-50 bg-[#0C0A0B]/95 backdrop-blur-md border-b border-[#3A2A2D]/80 min-h-[72px] sm:min-h-[68px] pt-[env(safe-area-inset-top)]"
     >
-        <div className="flex justify-between items-center gap-6 w-full pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 max-w-7xl mx-auto h-[76px] sm:h-16">
-          {/* Brand */}
-          <Link className="inline-flex items-center gap-3 shrink-0 h-full py-1 hover:opacity-80 transition-opacity" to="/" aria-label="ARIA Home">
-            <img
-              alt="ARIA Logo"
-              className="w-auto h-10 sm:h-12 shrink-0 object-contain"
-              src="/images/logo/aria-logo.png"
-              width="160"
-              height="40"
-            />
-            <span className="text-headline-md font-headline-md font-bold tracking-widest text-white sm:text-[26px] md:text-[30px]">ARIA</span>
-          </Link>
+      <div className="flex justify-between items-center gap-4 lg:gap-6 w-full pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 max-w-7xl mx-auto h-[72px] sm:h-[68px]">
+        {/* Brand */}
+        <Link
+          className="inline-flex items-center gap-2.5 shrink-0 h-full py-1 hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] rounded"
+          to="/"
+          aria-label="ARIA Home"
+        >
+          <img
+            alt="ARIA Logo"
+            className="w-auto h-9 sm:h-10 shrink-0 object-contain"
+            src="/images/logo/aria-logo.png"
+            width="40"
+            height="40"
+          />
+          <span className="font-heading text-[22px] sm:text-[24px] font-bold tracking-[0.14em] text-[#F2EDE9]">
+            ARIA
+          </span>
+        </Link>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden xl:flex items-center gap-6 xl:gap-8 min-w-0" role="list">
+        {/* Desktop Nav Links (5 items max) */}
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-7 min-w-0 list-none m-0 p-0">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === '/'}
-              className={({ isActive }) =>
-                `relative min-h-[44px] inline-flex items-center py-2.5 font-heading text-[15px] font-medium tracking-normal whitespace-nowrap transition-colors duration-300 ${
-                  isActive
-                    ? 'text-primary'
-                    : 'text-white hover:text-primary'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {link.shortName ?? link.name}
-                  {isActive && (
-                    <span className="absolute bottom-1.5 left-0 w-full h-[2px] bg-primary" aria-hidden="true" />
-                  )}
-                </>
-              )}
-            </NavLink>
+            <li key={link.path} className="shrink-0">
+              <NavLink
+                to={link.path}
+                className={({ isActive }) =>
+                  `relative min-h-[44px] inline-flex items-center py-2 font-heading text-[14px] xl:text-[15px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] rounded ${
+                    isActive
+                      ? 'text-[#FFB2B8]'
+                      : 'text-[#D8D3D0] hover:text-[#F2EDE9]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="xl:hidden">{link.shortName ?? link.name}</span>
+                    <span className="hidden xl:inline">{link.name}</span>
+                    {isActive && (
+                      <span
+                        className="absolute bottom-1.5 left-0 w-full h-[2px] rounded-full bg-[#FFB2B8]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Desktop CTA */}
-        <div className="hidden xl:flex items-center gap-5 shrink-0 ml-4">
-          <Link
-            to="/how-it-works"
-            className="inline-flex items-center min-h-[44px] py-2.5 text-white hover:text-primary transition-colors duration-300 font-heading text-[15px] font-medium tracking-normal whitespace-nowrap"
-          >
-            Explore ARIA
-          </Link>
+        {/* Desktop Primary CTA */}
+        <div className="hidden lg:flex items-center shrink-0">
           {onPartnerClick ? (
             <button
+              type="button"
               onClick={onPartnerClick}
-              className="bg-primary-container hover:bg-burgundy-light text-on-surface px-4 xl:px-6 min-h-[44px] inline-flex items-center justify-center py-2 rounded font-heading text-[15px] font-medium tracking-normal whitespace-nowrap transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
+              className="border border-[#FFB2B8]/50 bg-[#49131C]/50 hover:bg-[#5C1A24] text-[#F2EDE9] px-5 min-h-[42px] inline-flex items-center justify-center rounded-full font-heading text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8]"
             >
-              Partner With Us
+              Get in Touch
             </button>
           ) : (
             <Link
               to="/partner-with-us"
-              className="bg-primary-container hover:bg-burgundy-light text-on-surface px-4 xl:px-6 min-h-[44px] inline-flex items-center justify-center py-2 rounded font-heading text-[15px] font-medium tracking-normal whitespace-nowrap transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
+              className={`px-5 min-h-[42px] inline-flex items-center justify-center rounded-full font-heading text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] ${
+                isPartnerPage
+                  ? 'border border-[#FFB2B8]/50 bg-[#49131C]/50 text-[#FFB2B8]'
+                  : 'bg-[#5C1A24] hover:bg-[#7A2B37] text-[#F2EDE9]'
+              }`}
             >
               Partner With Us
             </Link>
@@ -104,12 +111,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onPartnerClick }) => {
         <button
           type="button"
           onClick={toggleMobileMenu}
-          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-nav-drawer"
-          className="xl:hidden shrink-0 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-white -mr-1 p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB4B4]"
+          className="lg:hidden shrink-0 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#F2EDE9] -mr-1 p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8]"
         >
-          <span className="material-symbols-outlined text-3xl leading-none" aria-hidden="true">menu</span>
+          <span className="material-symbols-outlined text-[28px] leading-none" aria-hidden="true">menu</span>
         </button>
       </div>
     </nav>

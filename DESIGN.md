@@ -1,187 +1,239 @@
 ---
-name: Aria Safety Intelligence
+name: ARIA Safety Intelligence
+description: Calm, high-contrast personal safety platform pairing warm cream editorial bands with obsidian surfaces, deep burgundy, blush coral, and muted bronze.
 colors:
-  surface: '#151314'
-  surface-dim: '#151314'
-  surface-bright: '#3b3839'
-  surface-container-lowest: '#100e0f'
-  surface-container-low: '#1d1b1c'
-  surface-container: '#211f20'
-  surface-container-high: '#2c292a'
-  surface-container-highest: '#373435'
-  on-surface: '#e7e1e2'
-  on-surface-variant: '#d9c1c1'
-  inverse-surface: '#e7e1e2'
-  inverse-on-surface: '#333031'
-  outline: '#a18c8c'
-  outline-variant: '#544343'
-  surface-tint: '#ffb2b8'
-  primary: '#ffb2b8'
-  on-primary: '#5a1923'
-  primary-container: '#5c1a24'
-  on-primary-container: '#dc7f87'
-  inverse-primary: '#95464e'
-  secondary: '#ffb2b9'
-  on-secondary: '#561d25'
-  secondary-container: '#75353d'
-  on-secondary-container: '#f7a1a9'
-  tertiary: '#c8c6c3'
-  on-tertiary: '#31302f'
-  tertiary-container: '#323230'
-  on-tertiary-container: '#9b9a97'
-  error: '#ffb4ab'
-  on-error: '#690005'
-  error-container: '#93000a'
-  on-error-container: '#ffdad6'
-  primary-fixed: '#ffdadb'
-  primary-fixed-dim: '#ffb2b8'
-  on-primary-fixed: '#3e030f'
-  on-primary-fixed-variant: '#772f38'
-  secondary-fixed: '#ffdadb'
-  secondary-fixed-dim: '#ffb2b9'
-  on-secondary-fixed: '#3b0812'
-  on-secondary-fixed-variant: '#72333b'
-  tertiary-fixed: '#e5e2df'
-  tertiary-fixed-dim: '#c8c6c3'
-  on-tertiary-fixed: '#1c1c1a'
-  on-tertiary-fixed-variant: '#474745'
-  background: '#151314'
-  on-background: '#e7e1e2'
-  surface-variant: '#373435'
+  burgundy: "#5C1A24"
+  burgundy-light: "#7A2B37"
+  burgundy-deep: "#3A0E15"
+  wine: "#49131C"
+  coral: "#ffb2b8"
+  coral-soft: "#FFB4B4"
+  bronze: "#C8934F"
+  canvas: "#0C0A0B"
+  background: "#151314"
+  card-dark: "#161213"
+  surface-container: "#211f20"
+  card-border: "#3A2A2D"
+  cream: "#F2EDE9"
+  ink-dark: "#0C0A0B"
+  espresso-body: "#4A3E41"
+  stone-body: "#D8D3D0"
+  stone-muted: "#B8B0AD"
 typography:
   display-hero:
-    fontFamily: Poppins
-    fontSize: 48px
-    fontWeight: '700'
-    lineHeight: 56px
-    letterSpacing: -0.02em
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "clamp(2.35rem, 6.5vw, 4.25rem)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
   headline-lg:
-    fontFamily: Poppins
-    fontSize: 32px
-    fontWeight: '600'
-    lineHeight: 40px
-  headline-lg-mobile:
-    fontFamily: Poppins
-    fontSize: 28px
-    fontWeight: '600'
-    lineHeight: 36px
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   headline-md:
-    fontFamily: Glacial Indifference
-    fontSize: 24px
-    fontWeight: '700'
-    lineHeight: 32px
-    letterSpacing: 0.05em
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 3.4vw, 1.5rem)"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.04em"
   body-lg:
-    fontFamily: Poppins
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: 28px
+    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontSize: "clamp(1rem, 0.35vw + 0.92rem, 1.125rem)"
+    fontWeight: 400
+    lineHeight: 1.65
   body-md:
-    fontFamily: Poppins
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: 24px
-  label-caps:
-    fontFamily: Glacial Indifference
-    fontSize: 14px
-    fontWeight: '700'
-    lineHeight: 20px
-    letterSpacing: 0.1em
+    fontFamily: "DM Sans, system-ui, sans-serif"
+    fontSize: "clamp(0.9375rem, 0.2vw + 0.89rem, 1rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  quote:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(1.1875rem, 1.2vw + 0.9rem, 1.5rem)"
+    fontWeight: 400
+    lineHeight: 1.55
   label-sm:
-    fontFamily: Poppins
-    fontSize: 12px
-    fontWeight: '500'
-    lineHeight: 16px
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.1em"
 rounded:
-  sm: 0.125rem
-  DEFAULT: 0.25rem
-  md: 0.375rem
-  lg: 0.5rem
-  xl: 0.75rem
-  full: 9999px
+  sm: "0.125rem"
+  DEFAULT: "0.25rem"
+  md: "0.375rem"
+  lg: "0.5rem"
+  xl: "0.75rem"
+  full: "9999px"
 spacing:
-  base: 8px
-  container-margin-desktop: 40px
-  container-margin-mobile: 20px
-  gutter: 24px
-  stack-sm: 12px
-  stack-md: 24px
-  stack-lg: 48px
+  base: "8px"
+  stack-sm: "12px"
+  stack-md: "24px"
+  stack-lg: "48px"
+  gutter: "24px"
+  container-margin-mobile: "20px"
+  container-margin-desktop: "40px"
+components:
+  button-primary-dark:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.full}"
+    padding: "12px 28px"
+  button-primary-dark-hover:
+    backgroundColor: "{colors.burgundy-light}"
+  button-primary-light:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.full}"
+    padding: "12px 28px"
+  button-primary-light-hover:
+    backgroundColor: "{colors.wine}"
+  button-secondary-dark:
+    backgroundColor: "transparent"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.full}"
+    padding: "12px 28px"
+  button-secondary-light:
+    backgroundColor: "transparent"
+    textColor: "{colors.burgundy}"
+    rounded: "{rounded.full}"
+    padding: "12px 28px"
+  status-pill:
+    backgroundColor: "{colors.wine}"
+    textColor: "{colors.coral}"
+    rounded: "{rounded.full}"
+    padding: "4px 10px"
 ---
 
-## Brand & Style
+# Design System: ARIA Safety Intelligence
 
-The visual identity of this design system is rooted in **Professional Modernism**, prioritizing trust, urgency, and absolute clarity. As an AI-powered safety platform, the UI must balance emotional reassurance with technical precision. 
+## Overview
 
-The aesthetic avoids "tech-startup" playfulness in favor of a sophisticated, high-contrast palette that evokes the gravity of emergency response. It utilizes a **Minimalist** approach with a **Tonal Layering** depth model, ensuring that critical information is never obscured by decorative elements. The mood is calm, authoritative, and empowering.
+**Creative North Star: "Calm Editorial Vigilance"**
 
-**Core Principles:**
-- **Clarity over Decoration:** Every element must serve a functional purpose in high-stress scenarios.
-- **Urgency without Panic:** Use high-contrast colors to highlight critical actions while maintaining a stable, dark background.
-- **Sophisticated Protection:** Leverage the deep burgundy and maroon tones to signify strength and reliability rather than the alarmist bright reds common in consumer apps.
+ARIA is an AI-powered personal safety platform built for moments when manually unlocking a phone and pressing an SOS button is not possible. The visual system deliberately avoids both alarmist bright-red emergency clichés and generic dark-mode SaaS templates (no neon gradients, no pulsing dot badges, no icon-in-tinted-square card grids).
+
+Instead, every page alternates calm **Warm Cream** editorial bands (`#F2EDE9`) with deep **Obsidian Canvas** (`#0C0A0B`) and **Charcoal** (`#151314`) sections. **Deep Burgundy** (`#5C1A24`) carries primary authority and actions, **Soft Coral** (`#ffb2b8`) highlights active states and urgent notices, **Muted Bronze** (`#C8934F`) handles metadata and section indices, and **Newsreader** italics give human weight to founder voices and quotes.
+
+**Key Characteristics:**
+- High-contrast cream-and-obsidian editorial rhythm across every route
+- Hairline-divided lists and clean typographic grids over repetitive boxed icon cards
+- Honest, restrained safety communication (explicit limitations, zero-baseline charts, clickable `112` / `181` notices)
+- Single-family icon set (**Material Symbols Outlined**) paired with bundled `@fontsource` webfonts
 
 ## Colors
 
-The palette is anchored by a near-black foundation to provide maximum contrast for critical data and to reduce eye strain during nighttime use. 
+A restrained dark-and-editorial palette where burgundy signals trust and protection, blush coral signals focus and active states, and bronze marks quiet structural metadata.
 
-- **Primary (Burgundy):** Used for primary actions, critical status updates, and brand presence. 
-- **Secondary (Deep Maroon):** Used for subtle accents, workflow progression, and container backgrounds where slight elevation is needed.
-- **Tertiary (Cream/Off-white):** Used for high-readability text on dark surfaces and for light-mode container backgrounds when the context requires a physical "paper" feel.
-- **Workflow Progression:** Following the reference map data, use a sequential scale from light pink/burgundy to deep maroon to indicate severity or completion steps in safety workflows.
+### Primary
+- **Deep Burgundy** (`#5C1A24`): Primary action buttons, hero accent phrases on cream, timeline completion tracks, brand highlight.
+- **Burgundy Light** (`#7A2B37`): Hover state for primary buttons on dark surfaces.
+- **Burgundy Deep** (`#3A0E15`): Deep hover accent for links on cream surfaces.
+- **Wine** (`#49131C`): Translucent tint (`bg-[#49131C]/35` to `/60`) for status pills, featured callouts, and disclaimer panels.
+- **Soft Coral** (`#ffb2b8` / `#FFB4B4`): Active nav indicators, key stat highlights, interactive focus rings, primary accent phrases on dark surfaces.
+
+### Secondary
+- **Muted Bronze** (`#C8934F`, CSS var `--bronze`): Step indices (`01`, `02`, `03`), role captions, contact icons, and subtle metadata labels.
+
+### Neutral
+- **Obsidian Canvas** (`#0C0A0B`): Navbar, footer, hero ground, high-contrast bands, logo tiles, and contact panel section.
+- **Charcoal Background** (`#151314`): Primary dark body surface and alternating mid-tone bands.
+- **Dark Card Surface** (`#161213`): Structured panels (contact box, NCRB chart container, use-case cards, simulation frame).
+- **Surface Container** (`#211f20`): Secondary tonal container for alternating founder quote bands.
+- **Hairline Border** (`#3A2A2D`): Primary 1px divider and subtle border across dark sections.
+- **Warm Cream** (`#F2EDE9`): Editorial light hero/closing sections and primary light text on dark backgrounds.
+- **Ink Dark** (`#0C0A0B`): Headlines and high-emphasis text on cream surfaces.
+- **Espresso Body** (`#4A3E41`): Body paragraphs on cream surfaces (≥4.5:1 contrast).
+- **Stone Body** (`#D8D3D0`): Primary readable body text on dark surfaces.
+- **Stone Muted** (`#B8B0AD`): Secondary captions, metadata, and copyright copy on dark surfaces.
+
+**The Cream-and-Obsidian Alternation Rule.** Avoid stacking two identical full-bleed dark bands with no border or tone shift; alternate `#F2EDE9` editorial anchors with `#0C0A0B` / `#151314` separated by 1px `#3A2A2D` hairlines.
+
+**The No-Faux-Alarm Rule.** Reserve `#ffb2b8` and `#49131C` notices for genuine safety disclaimers, active states, and escalation outcomes—never alarmist bright red or glowing zero-offset halos.
 
 ## Typography
 
-The typography system uses **Poppins** for its geometric stability and exceptional legibility across digital interfaces. **Glacial Indifference** is reserved for subheadings and display labels to provide a distinct, minimalist architectural feel that differentiates the product from standard SaaS platforms.
+**Heading / UI Font:** **Plus Jakarta Sans** (`500`, `600`, `700`) — crisp geometric clarity for headlines, navigation, controls, and tabular metrics.
+**Body Font:** **DM Sans** (`400`, `400i`, `500`) — comfortable, neutral readability at long-form measures (`55–68ch`).
+**Quote Font:** **Newsreader** (`400`, `400i`, `500`, `500i`) — editorial serif reserved for founder reflections and core pull-quotes.
 
-- **Headlines:** Use Bold/SemiBold Poppins for immediate impact and clarity.
-- **Navigation/Labels:** Use Glacial Indifference in all-caps for a professional, "mission-control" aesthetic.
-- **Body:** Use Poppins Regular. Maintain generous line-height (1.5x minimum) to ensure readability during movement or high-stress interactions.
+All three families are self-hosted via `@fontsource` in `src/index.css`. Icons use **Material Symbols Outlined**.
 
-## Layout & Spacing
+### Hierarchy
+- **Display Hero** (700, `clamp(2.35rem, 6.5vw, 4.25rem)`, line-height `1.08`, tracking `-0.03em`): Landing and page hero `<h1>` headlines, balanced with `text-wrap: balance`.
+- **Headline Large** (700, `clamp(1.75rem, 3.5vw, 2.5rem)`, line-height `1.15`, tracking `-0.02em`): Primary section headings (`<h2>`).
+- **Headline Medium** (700, `clamp(1.25rem, 3.4vw, 1.5rem)`, line-height `1.3`, tracking `0.04em`): Sub-level accents and navbar wordmark spacing.
+- **Body Large** (400, `16px–18px`, line-height `1.65`): Intro paragraphs and key narrative copy (`max-w-[60ch]`–`68ch`).
+- **Body Medium** (400, `15px–16px`, line-height `1.6`): Standard content copy and list descriptions.
+- **Quote** (400 italic, `19px–24px`, line-height `1.5–1.6`): Newsreader serif pull-quotes and founder statements.
+- **Label / Metadata** (600, `11.5px–13px`, tracking `0.1em–0.14em`, uppercase): Table labels, role metadata, status pills, and footer headings.
 
-This design system employs a **Fixed Grid** on desktop (1280px max-width, 12 columns) and a **Fluid Grid** on mobile. The spacing logic is based on an 8px linear scale.
+**The Tabular Data Rule.** Apply `tabular-nums` on every metric (`4,41,534`), chart axis tick, step counter, and lightbox index (`1 / 7`).
 
-**Layout Model:**
-- **Safe Margins:** Large 40px margins on desktop create a sense of calm and focus.
-- **Density:** High density for data dashboards; low density (ample whitespace) for onboarding and emergency action screens to prevent cognitive overload.
-- **Reflow:** On mobile, components stack vertically with a 20px side margin. Grid gutters reduce from 24px to 16px to maximize horizontal real estate.
+## Layout
+
+- **Container width:** Centered `max-w-[1200px]` (`max-w-7xl` in the sticky navbar) with responsive side gutters (`20px` mobile, `24px` tablet, `40px` desktop).
+- **Spacing rhythm:** 8px base scale; section vertical padding `py-14 lg:py-20` (`56px` mobile / `80px` desktop); inner section rhythm uses `gap-8`–`gap-12` and hairline `divide-y divide-[#3A2A2D]` lists instead of nested card grids.
+- **Breakpoints:**
+  - `sm` (`640px`): Horizontal button pairings and 2-up card/stat rows.
+  - `md` (`768px`): 2-column founder stories (alternating left/right) and 2×2 use-case grids.
+  - `960px` (custom `.contact-grid`): Switches Partner With Us contact panel from 1-column stack to 3 equal columns so long email addresses never wrap mid-word on `768px` tablets.
+  - `lg` (`1024px`): Desktop horizontal navbar replaces the hamburger drawer; interactive workflow diagram switches from vertical stack to horizontal SVG.
+  - `xl` (`1280px`): Full nav link labels (`Privacy & Safety`, `Trust & Recognition`) expand from compact tablet labels (`Privacy`, `Recognition`).
 
 ## Elevation & Depth
 
-Hierarchy is established through **Tonal Layers** rather than heavy shadows. In the dark color mode, elevation is communicated by lightening the background hex value slightly as components move "closer" to the user.
+Hierarchy relies on **tonal surface shifts** and crisp **1px `#3A2A2D` hairline borders** rather than heavy drop shadows.
 
-- **Base Level:** #0C0A0B (Absolute background).
-- **Mid Level:** #1A1718 (Standard cards and containers).
-- **High Level:** #262223 (Floating menus and modals).
-- **Shadows:** When used, shadows must be extremely soft and "ambient"—black with 40% opacity and a 20px blur, used only for floating action buttons or high-priority modals.
-- **Outlines:** Low-contrast outlines (1px solid #262223) are preferred over shadows for defining secondary container boundaries.
+- **Canvas (`#0C0A0B`) vs. Mid (`#151314`) vs. Panel (`#161213` / `#211f20`):** Subtle value steps distinguish bands, panels, and alternating rows without visual clutter.
+- **Hairline Borders:** `1px solid #3A2A2D` (dark) or `1px solid rgba(92, 26, 36, 0.15–0.25)` (cream) define boundaries cleanly.
+- **Shadow Vocabulary:**
+  - *Toast / floating status:* `0 14px 34px rgba(0, 0, 0, 0.5)` (only elevated chrome on the site).
+  - *Static cards & panels:* Flat (no ambient drop shadows or glowing colored halos).
 
 ## Shapes
 
-The shape language is **Soft (0.25rem)**. This provides a balance between the clinical precision of sharp corners and the overly casual nature of fully rounded shapes.
+The radius scale in `tailwind.config.js` is strictly monotonic:
+- `sm`: `2px` (`0.125rem`)
+- `DEFAULT`: `4px` (`0.25rem`)
+- `md`: `6px` (`0.375rem`)
+- `lg`: `8px` (`0.5rem`) — logo tiles, small icon buttons, modal media frames
+- `xl`: `12px` (`0.75rem`) — panels, disclaimers, portrait frames, contact card, simulation shell
+- `full`: `9999px` — **true pills** (all marketing CTAs, topic/scenario controls, status badges, toasts) and **true circles** (founder headshots, timeline dots, list bullets)
 
-- **Buttons & Inputs:** 4px (0.25rem) corner radius.
-- **Cards & Modals:** 8px (0.5rem) corner radius.
-- **SOS/Emergency Buttons:** These are the only exception and may utilize a fully circular/pill shape to distinguish them from standard UI actions.
+**The Full-Border Callout Rule.** Rounded notice/disclaimer panels (`rounded-xl`) use a full uniform `1px` border (`border border-[#FFB2B8]/25`) instead of thick one-sided `border-l-4` bars, preventing curved bracket-shaped corner artifacts.
 
 ## Components
 
-**Buttons**
-- **Primary:** Burgundy (#5C1A24) background with Cream (#F8F5F2) text. 4px radius. 
-- **Secondary:** Transparent with 1.5px Burgundy border or Deep Maroon background.
-- **Ghost:** Cream text with no background, used for "Learn More" or secondary navigation.
+- **Navigation (`Navbar.tsx` + `MobileNavDrawer.tsx`):** Sticky `68px`–`72px` translucent `#0C0A0B/95` bar with `backdrop-blur-md`, wordmark + logo, 5 semantic `<ul>/<li>` route links, and 1 pill primary CTA (`Partner With Us`, adapting to `Get in Touch` on `/partner-with-us`). Below `1024px`, a focus-trapped slide-in drawer displays all routes, primary CTA, and a direct `112` / `181` emergency line.
+- **Buttons:** Unified `rounded-full` pill geometry across all pages with `min-h-[44px]`–`48px` touch targets:
+  - *Primary:* `#5C1A24` fill with `#F2EDE9` text (`hover: #7A2B37` on dark, `#49131C` on cream).
+  - *Secondary (dark):* Transparent with `1px solid #3A2A2D` border (`hover: border-[#FFB2B8] text-[#FFB2B8]`).
+  - *Secondary (cream):* Transparent with `1px solid #5C1A24` border (`hover: bg-[#5C1A24]/10`).
+- **Status & Metadata Pills:** `rounded-full`, `bg-[#49131C]/60`, `border border-[#5C1A24]`, `#FFB2B8` text (e.g., `AI/ML`, `Rule-based (V1)`, `User-controlled`). Non-interactive pills never mimic toggle switches.
+- **Achievements List & Lightbox (`AchievementsSection.tsx` + `ImageLightbox.tsx`):** Single verifiable hairline-divided list pairing each milestone logo, caption, title, and description directly beside its **View proof** / **View photo** button. Lightbox displays uncropped media with `prev`/`next`, Escape close, Tab focus trap, caption, and `1 / N` counter.
+- **Interactive Workflow Simulation (`AriaWorkflowAnimation.tsx`):** Scenario pill controls (`Normal`, `Uncertain`, `High risk`) with `aria-pressed` jump immediately to a clean full-opacity hold state (decoupled from hover/focus pause so clicking while hovering never stalls mid-fade). Displays the no-response escalation path explicitly. Uses horizontal SVG from `1024px+` and vertical layout below `1024px`.
+- **Contact Panel (`PartnerWithUs.tsx`):** 3-column (`≥960px`) panel with `#3A2A2D` internal dividers listing labeled co-founder contacts (**Anushka Singh · Co-Founder & COO · Primary**, **Durgesh Sharma · Co-Founder & CTO**), partnership email, one-click **Copy** buttons backed by accessible live `Toast` feedback, and an explicit `"not an emergency helpline"` disclaimer linking `tel:112` and `tel:181`.
+- **Footer (`Footer.tsx`):** Balanced 4-column desktop grid (`Brand` | `Platform` (4) | `Company` (4, incl. `Terms of Service`) | `Contact` with names/roles and `112`/`181` notice) above a bottom bar with copyright, Privacy & Terms links, and Back to top control.
 
-**Input Fields**
-- Dark backgrounds (#1A1718) with a subtle 1px border. Focus state uses a Burgundy glow. Labels must always use the `label-caps` typography style for clarity.
+## Do's and Don'ts
 
-**Cards**
-- Use the Mid Level tonal background. Ensure internal padding is consistent with the `stack-md` spacing (24px). Borders are only used if the card contains complex nested data.
+### Do:
+- **Do** use semantic Tailwind tokens (`bg-canvas`, `bg-card-dark`, `border-card-border`, `text-cream`, `text-coral`, `text-bronze`) or the exact documented hex values from this file's frontmatter.
+- **Do** keep `borderRadius.full` strictly at `9999px` so circular avatars and pill CTAs stay geometrically true.
+- **Do** pair every achievement claim directly with its matching certificate or team photo (`proofImage` + descriptive `proofAlt`).
+- **Do** include clickable `tel:112` and `tel:181` emergency links on disclaimers, footer safety notes, and contact pages.
+- **Do** maintain `≥44px` touch targets, visible `#FFB2B8` focus rings, `<main id="main-content">` landmarks, and per-route `document.title` values.
+- **Do** start non-interactive content visible at `opacity: 1` (never hide entire sections behind scroll-reveal `opacity: 0`).
+- **Do** honor `prefers-reduced-motion` across animations and transitions.
 
-**Chips & Status Indicators**
-- Small, 2px rounded containers. Use the burgundy progression to indicate status:
-  - *Light (Detecting)*
-  - *Medium (Assessing)*
-  - *Deep (Action Required)*
-
-**Icons**
-- Strictly 2px stroke, minimalist line-style icons. Icons should never be filled unless they represent an active/selected state.
+### Don't:
+- **Don't** build pages out of repeated dark boxes containing Material Symbols icons inside tinted rounded squares.
+- **Don't** leave orphaned 3+2, 2-2-1, or 4+3 grids—choose balanced layouts (2×2, 3-up, 4-up, or hairline-divided lists).
+- **Don't** add `hover:-translate-y-4` leaps or `tabIndex={0}` focus stops to non-clickable cards.
+- **Don't** apply `md:whitespace-nowrap` to prose sentences or long emails that can overflow narrow viewports.
+- **Don't** show faux toggle switches for permissions users can only change in OS settings.
+- **Don't** use one-sided thick `border-l-4` borders on rounded containers.
+- **Don't** place decorative watermarks behind headline copy without clean separation or feathering.
+- **Don't** claim perfection or present ARIA as a replacement for emergency responders.

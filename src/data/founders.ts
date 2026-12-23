@@ -16,6 +16,8 @@ export interface Founder {
   quoteBgClass: string;
   /** Staggers the image/text order on Trust & Recognition */
   reversed: boolean;
+  /** Optional subtle color correction filter for photo harmony */
+  photoFilter?: string;
 }
 
 export const founders: Founder[] = [
@@ -27,6 +29,7 @@ export const founders: Founder[] = [
     linkedin: 'https://www.linkedin.com/in/anushkasingh1325',
     quoteBgClass: 'bg-surface-container',
     reversed: false,
+    photoFilter: 'contrast(1.06) saturate(1.12) brightness(1.03)',
   },
   {
     firstName: 'Durgesh',
@@ -45,6 +48,7 @@ export const founders: Founder[] = [
     linkedin: 'https://www.linkedin.com/in/kaustav-halder-836904374',
     quoteBgClass: 'bg-surface-container',
     reversed: false,
+    photoFilter: 'contrast(1.06) saturate(1.12) brightness(1.03)',
   },
   {
     firstName: 'Khushi',
@@ -60,20 +64,3 @@ export const founders: Founder[] = [
 /** Look up a founder by the first name used in the quotes. */
 export const founderByFirstName = (firstName: string): Founder | undefined =>
   founders.find((founder) => founder.firstName === firstName);
-
-export interface WebsiteCredit {
-  label: string;
-  name: string;
-  photo: string;
-  note: string;
-  linkedin: string;
-}
-
-/** Contributor credit shown quietly below the founders' quote on About Us. */
-export const websiteCredit: WebsiteCredit = {
-  label: 'Website built by',
-  name: 'Aryaman Sharma',
-  photo: '/images/team/aryaman-sharma-v2.jpg',
-  note: 'Intern @ ARIA',
-  linkedin: 'https://www.linkedin.com/in/aryaman-sharma-644011360',
-};

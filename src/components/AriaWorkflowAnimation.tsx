@@ -437,20 +437,20 @@ export const AriaWorkflowAnimation: React.FC = () => {
   const handleSelectScenario = (scenario: ScenarioId) => {
     const target = SCENARIOS.find((s) => s.id === scenario)!;
     setActiveScenario(scenario);
-    elapsedRef.current = target.startSec;
+    elapsedRef.current = target.holdSec;
 
-    if (reducedMotion || userPaused) {
-      setStaticScenario(scenario);
-      setAnnouncement(`Showing ${target.label} scenario.`);
-    } else {
-      setStaticScenario(null);
-      setSeekOffsetSec(-target.startSec);
-      setLoopEpoch((n) => n + 1);
-      setAnnouncement(`Jumped to ${target.label} scenario.`);
-    }
+    // Show the chosen scenario cleanly at full opacity right away so clicking
+    // while hovering/focusing never freezes the diagram mid-fade.
+    setStaticScenario(scenario);
+    setAnnouncement(`Showing ${target.label} scenario.`);
   };
 
-  const handleFocus = () => setHoverOrFocusPaused(true);
+  const handleFocus = (e: React.FocusEvent<HTMLDivElement>) => {
+    // Only pause the diagram when focus moves directly inside the SVG/diagram area,
+    // never when interacting with the scenario buttons.
+    if (e.target.closest('[data-sim-controls]')) return;
+    setHoverOrFocusPaused(true);
+  };
   const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
       setHoverOrFocusPaused(false);
@@ -472,11 +472,9 @@ export const AriaWorkflowAnimation: React.FC = () => {
       role="region"
       aria-labelledby={titleId}
       aria-describedby={descId}
-      onMouseEnter={() => setHoverOrFocusPaused(true)}
-      onMouseLeave={() => setHoverOrFocusPaused(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="aria-sim-root w-full max-w-[1200px] mx-auto bg-[#161213] border border-[#3A2A2D] rounded-[16px] p-4 sm:p-6"
+      className="aria-sim-root w-full max-w-[1200px] mx-auto bg-[#161213] border border-[#3A2A2D] rounded-xl p-4 sm:p-6"
     >
       <style>{SIMULATION_CSS}</style>
 
@@ -495,7 +493,7 @@ export const AriaWorkflowAnimation: React.FC = () => {
       </p>
 
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+      <div data-sim-controls="true" className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Simulation scenarios">
           {SCENARIOS.map((s) => {
             const isActive = activeScenario === s.id;
@@ -504,10 +502,10 @@ export const AriaWorkflowAnimation: React.FC = () => {
                 key={s.id}
                 type="button"
                 onClick={() => handleSelectScenario(s.id)}
-                aria-current={isActive ? 'true' : undefined}
-                className={`min-h-[44px] px-4 py-2 rounded-[9999px] font-heading font-medium text-[13px] sm:text-[14px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB4B4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161213] border cursor-pointer ${isActive
-                  ? 'bg-[#49131C] border-[#FFB4B4]/70 text-[#F2EDE9]'
-                  : 'bg-[#0C0A0B] border-[#3A2A2D] text-[#D8D3D0] hover:border-[#FFB4B4]/40 hover:text-[#F2EDE9]'
+                aria-pressed={isActive}
+                className={`min-h-[44px] px-4 py-2 rounded-full font-heading font-medium text-[13px] sm:text-[14px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161213] border cursor-pointer ${isActive
+                  ? 'bg-[#49131C] border-[#FFB2B8]/70 text-[#F2EDE9]'
+                  : 'bg-[#0C0A0B] border-[#3A2A2D] text-[#D8D3D0] hover:border-[#FFB2B8]/40 hover:text-[#F2EDE9]'
                   }`}
               >
                 {s.label}
@@ -527,9 +525,9 @@ export const AriaWorkflowAnimation: React.FC = () => {
                 ? 'Play simulation'
                 : 'Pause simulation'
           }
-          className={`min-h-[44px] min-w-[44px] px-4 py-2 rounded-[9999px] font-heading font-semibold text-[13px] sm:text-[14px] inline-flex items-center justify-center gap-2 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB4B4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161213] ${reducedMotion
+          className={`min-h-[44px] min-w-[44px] px-4 py-2 rounded-full font-heading font-semibold text-[13px] sm:text-[14px] inline-flex items-center justify-center gap-2 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161213] ${reducedMotion
             ? 'bg-[#0C0A0B] border-[#3A2A2D] text-[#D8D3D0]/60 cursor-not-allowed'
-            : 'bg-[#0C0A0B] border-[#3A2A2D] text-[#F2EDE9] hover:border-[#FFB4B4]/50 hover:bg-[#5C1A24]/30 cursor-pointer'
+            : 'bg-[#0C0A0B] border-[#3A2A2D] text-[#F2EDE9] hover:border-[#FFB2B8]/50 hover:bg-[#5C1A24]/30 cursor-pointer'
             }`}
         >
           <span className="material-symbols-outlined !text-[18px] leading-none text-[#FFB4B4]" aria-hidden="true">
@@ -549,10 +547,12 @@ export const AriaWorkflowAnimation: React.FC = () => {
         {announcement}
       </div>
 
-      {/* Desktop & Tablet Horizontal Layout (768px and above) */}
+      {/* Desktop Horizontal Layout (1024px+ so labels never shrink below ~11px) */}
       <div
         key={`desktop-${loopEpoch}`}
-        className={`hidden md:block w-full ${showStatic ? 'aria-sim-static' : isPaused ? 'aria-sim-paused' : ''
+        onMouseEnter={() => setHoverOrFocusPaused(true)}
+        onMouseLeave={() => setHoverOrFocusPaused(false)}
+        className={`hidden lg:block w-full ${showStatic ? 'aria-sim-static' : isPaused ? 'aria-sim-paused' : ''
           }`}
       >
         <svg
@@ -880,8 +880,8 @@ export const AriaWorkflowAnimation: React.FC = () => {
                   Cancel
                 </text>
               </g>
-              <text x="400" y="374" fill="#D8D3D0" fontSize="13" style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}>
-                User taps Cancel → return to monitoring
+              <text x="400" y="366" fill="#D8D3D0" fontSize="12.5" style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}>
+                Tap Cancel → monitor · No response → escalate
               </text>
             </g>
           )}
@@ -993,7 +993,9 @@ export const AriaWorkflowAnimation: React.FC = () => {
       {/* Mobile Vertical Layout (below 768px) */}
       <div
         key={`mobile-${loopEpoch}`}
-        className={`md:hidden w-full ${showStatic ? 'aria-sim-static' : isPaused ? 'aria-sim-paused' : ''
+        onMouseEnter={() => setHoverOrFocusPaused(true)}
+        onMouseLeave={() => setHoverOrFocusPaused(false)}
+        className={`lg:hidden w-full ${showStatic ? 'aria-sim-static' : isPaused ? 'aria-sim-paused' : ''
           }`}
       >
         <svg
@@ -1164,7 +1166,7 @@ export const AriaWorkflowAnimation: React.FC = () => {
               <text x="28" y="544" fill="#F2EDE9" fontSize="15" fontWeight="600">Are you safe?</text>
               <rect x="228" y="522" width="84" height="32" rx="16" fill="#5C1A24" stroke="#FFB4B4" strokeWidth="1.25" />
               <text x="270" y="543" fill="#F2EDE9" fontSize="13" fontWeight="600" textAnchor="middle">Cancel</text>
-              <text x="28" y="574" fill="#D8D3D0" fontSize="13">User taps Cancel → monitor</text>
+              <text x="28" y="574" fill="#D8D3D0" fontSize="12">Cancel → monitor · No response → escalate</text>
             </g>
           )}
           {isHighVis && (

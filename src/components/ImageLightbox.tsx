@@ -131,7 +131,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ images, index, onC
       role="dialog"
       aria-modal="true"
       aria-label="Image preview"
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0C0A0B]/95 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-8"
+      className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-4 bg-[#0C0A0B]/95 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-8"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onClick={(event) => {
@@ -142,8 +142,18 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ images, index, onC
         src={image.src}
         alt={image.alt}
         decoding="async"
-        className="max-h-[80dvh] w-auto max-w-full rounded-lg border border-outline-variant/60 bg-[#0C0A0B] object-contain"
+        className="max-h-[74dvh] w-auto max-w-full rounded-lg border border-outline-variant/60 bg-[#0C0A0B] object-contain"
       />
+
+      {/* Caption & counter bar */}
+      <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 max-w-3xl text-center sm:text-left px-4">
+        <p className="font-body text-[14px] text-[#D8D3D0] leading-snug">{image.alt}</p>
+        {images.length > 1 && (
+          <span className="shrink-0 font-heading text-[12px] font-semibold tabular-nums text-[#FFB2B8] bg-[#49131C]/60 border border-[#5C1A24] px-2.5 py-1 rounded-full">
+            {index + 1} / {images.length}
+          </span>
+        )}
+      </div>
 
       <button
         ref={closeRef}

@@ -5,7 +5,6 @@ import { Footer } from '../components/Footer';
 import { AchievementsSection } from '../components/AchievementsSection';
 import { founders } from '../data/founders';
 
-/** Founder quotes, keyed by the founder's first name. */
 const quotes: Record<string, string> = {
   Anushka:
     "There's something deeply unsettling about how quickly a few seconds can change someone's entire life. We spend so much time preparing for what could happen, without ever thinking about what happens when preparation isn't enough. Those are the seconds that made ARIA feel worth building.",
@@ -17,157 +16,170 @@ const quotes: Record<string, string> = {
     'I built ARIA because personal safety should not depend on someone noticing a danger at the right moment or knowing what to do during a crisis. I wanted to create something that could actively understand situations, identify potential risks, and help people respond faster when it matters most.',
 };
 
+const institutionalPartners = [
+  {
+    src: '/images/recognition/manipal-university-jaipur-logo.png',
+    alt: 'Manipal University Jaipur',
+  },
+  {
+    src: '/images/recognition/partner-1.png',
+    alt: 'AIC-MUJ — Atal Incubation Centre',
+  },
+  {
+    src: '/images/recognition/e-cell-muj-logo-dark.png',
+    alt: 'E-Cell, Manipal University Jaipur',
+  },
+];
+
+const competitionPrograms = [
+  {
+    src: '/images/recognition/partner-3.png',
+    alt: 'HACKHAZARDS / NAMESPACE',
+  },
+  {
+    src: '/images/recognition/seva-first-innovation-challenge-logo-dark.png',
+    alt: 'Seva First Innovation Challenge 2026',
+  },
+  {
+    src: '/images/recognition/partner-2.png',
+    alt: 'Code Capital & Coffee',
+  },
+  {
+    src: '/images/recognition/lifesci-launchpad-logo-dark.png',
+    alt: 'LifeSci Launchpad 2026',
+  },
+];
+
 export const TrustAndRecognition: React.FC = () => {
   return (
-    <div className="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md">
-      {/* Fix #4, #12, #14: Shared Navbar — no double-background artifact, dynamic active state */}
+    <div className="bg-[#151314] text-[#F2EDE9] antialiased min-h-screen flex flex-col font-body-md">
       <Navbar />
 
-      {/* Main Content Canvas */}
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {/* Page Header */}
-        <section className="bg-cream py-12 lg:py-stack-lg px-5 sm:px-6 lg:px-10 text-center">
+        <section className="bg-[#F2EDE9] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 text-center">
           <div className="max-w-3xl mx-auto">
-            <span className="font-label-caps text-label-caps text-burgundy tracking-widest uppercase mb-4 block">
-              TRUST &amp; RECOGNITION
-            </span>
-            <h1 className="font-display-hero text-display-hero text-[#0C0A0B] text-balance mb-0">
-              Backed by Real Recognition,{' '}
-              <span className="text-[#5C1A24] font-[inherit] whitespace-nowrap">Real Results</span>
+            <h1 className="font-heading font-bold tracking-[-0.025em] text-[clamp(2rem,5.5vw,3.35rem)] leading-[1.1] text-[#0C0A0B] text-balance">
+              Backed by real recognition,{' '}
+              <span className="text-[#5C1A24]">real results.</span>
             </h1>
-            <div className="w-[60px] h-[2px] mx-auto my-[24px] rounded-full bg-[#5C1A24]" aria-hidden="true"></div>
-            <p className="font-body text-xl md:text-2xl text-[#2C292A] leading-relaxed">
-              ARIA has been validated through hackathons, competitions, and builder communities as it progresses
-              from concept to pilot.
+            <p className="font-body text-[17px] md:text-[20px] text-[#4A3E41] leading-[1.65] max-w-[58ch] mx-auto mt-5">
+              ARIA has been validated through hackathons, innovation challenges, and university incubation programs as it moves from working MVP toward pilot deployment.
             </p>
           </div>
         </section>
 
-        {/* Achievements Section — data-driven belt carousel, see src/data/achievements.ts */}
+        {/* Achievements — single calm, linked proof list */}
         <AchievementsSection />
 
-        {/* Inspiration Section */}
-        <section className="py-12 lg:py-stack-lg border-t border-outline-variant" aria-labelledby="why-building">
-          <div className="px-5 sm:px-6 lg:px-10 max-w-[1280px] mx-auto text-center mb-10 md:mb-16">
-            <span className="font-label-caps text-label-caps text-bronze tracking-widest uppercase mb-4 block">
-              IN THEIR OWN WORDS
-            </span>
-            <h2 id="why-building" className="font-display-hero text-display-hero text-on-background mb-4 scroll-margin-[76px] sm:scroll-margin-16">
-              Why We're Building ARIA
+        {/* Founder Voices — actually alternating image/text columns on md+ */}
+        <section className="py-14 lg:py-20 border-t border-[#3A2A2D]/70" aria-labelledby="why-building">
+          <div className="px-5 sm:px-6 lg:px-10 max-w-[1200px] mx-auto text-center mb-12 lg:mb-16">
+            <h2
+              id="why-building"
+              className="font-heading font-bold tracking-[-0.02em] text-[clamp(1.85rem,4vw,2.75rem)] text-[#F2EDE9] mb-3 scroll-mt-[76px] sm:scroll-mt-16"
+            >
+              Why We&apos;re Building ARIA
             </h2>
-            <p className="font-body text-body-lg text-on-surface-variant italic">
-              The founders' own words on what drove them to start ARIA.
+            <p className="font-body text-[16px] md:text-[18px] text-[#D8D3D0] italic">
+              The founders&apos; own words on what drove them to start ARIA.
             </p>
           </div>
 
           {founders.map((row) => (
             <div key={row.firstName} className={`${row.quoteBgClass} py-12 lg:py-16 px-5 sm:px-6 lg:px-10`}>
-              <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-stack-lg items-center">
+              <div className="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                 <a
                   href={row.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${row.name} on LinkedIn (opens in a new tab)`}
                   title={`${row.name} on LinkedIn`}
-                  className="order-1 block w-full rounded-lg overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-surface-container group cursor-pointer"
+                  className={`block w-full rounded-xl overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] group ${
+                    row.reversed ? 'md:order-2' : 'md:order-1'
+                  }`}
                 >
-                  <div className="w-full aspect-[4/5] md:aspect-auto md:h-[400px] rounded shadow-lg border border-outline-variant transition-all duration-300 group-hover:border-primary group-hover:shadow-xl overflow-hidden bg-[#0C0A0B]">
+                  <div className="w-full aspect-[4/5] md:aspect-[4/3] rounded-xl border border-[#3A2A2D] transition-colors duration-200 group-hover:border-[#FFB2B8]/70 overflow-hidden bg-[#0C0A0B]">
                     <img
                       src={row.portrait}
                       alt={`Photo of ${row.name}, ARIA co-founder`}
-                      width={400}
-                      height={500}
-                      loading="lazy"
+                      width={560}
+                      height={420}
                       decoding="async"
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-[center_18%]"
+                      style={row.photoFilter ? { filter: row.photoFilter } : undefined}
                     />
                   </div>
                 </a>
-                <div className={`order-2 relative flex flex-col ${row.reversed ? 'pr-0 md:pr-8' : 'pl-0 md:pl-8'}`}>
-                  <span className="hidden md:inline text-7xl text-primary/15 font-quote leading-none absolute -top-8 -left-4 pointer-events-none select-none" aria-hidden="true">"</span>
-                  <p className="order-1 md:order-2 font-label-caps text-label-caps text-bronze mb-4 md:mb-0">
-                    <a
-                      href={row.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${row.name} on LinkedIn (opens in a new tab)`}
-                      className="min-h-[44px] inline-flex items-center gap-2 py-2 hover:text-secondary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded cursor-pointer"
-                    >
-                      — {row.firstName}
-                      <span className="material-symbols-outlined !text-[16px] leading-none" aria-hidden="true">open_in_new</span>
-                    </a>
-                  </p>
-                  <p className="order-2 md:order-1 font-quote text-[18px] md:text-[22px] text-on-surface md:mb-6 relative z-10 leading-[1.65] italic">{quotes[row.firstName]}</p>
+
+                <div className={`flex flex-col ${row.reversed ? 'md:order-1' : 'md:order-2'}`}>
+                  <blockquote className="font-quote text-[19px] md:text-[22px] text-[#F2EDE9] leading-[1.6] italic mb-5">
+                    &ldquo;{quotes[row.firstName]}&rdquo;
+                  </blockquote>
+                  <a
+                    href={row.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${row.name} on LinkedIn (opens in a new tab)`}
+                    className="self-start min-h-[44px] inline-flex items-center gap-2 font-heading font-semibold text-[14px] tracking-[0.06em] uppercase text-[#C8934F] hover:text-[#FFB2B8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8] rounded"
+                  >
+                    <span>{row.name}</span>
+                    <span className="material-symbols-outlined !text-[16px] leading-none" aria-hidden="true">open_in_new</span>
+                  </a>
                 </div>
               </div>
             </div>
           ))}
 
-          {/* Fix #7: Removed <br /> spacer, replaced with pt-12 on container */}
           <div className="text-center pt-12 px-5 sm:px-6 lg:px-10">
-            <p className="font-headline-lg text-headline-lg text-on-surface">
+            <p className="font-heading font-semibold text-[22px] md:text-[28px] text-[#F2EDE9]">
               Four different reasons. One shared mission.
             </p>
           </div>
         </section>
 
-        {/* Institutional Support */}
-        <section className="py-12 lg:py-stack-lg px-5 sm:px-6 lg:px-10 max-w-[1280px] mx-auto border-t border-outline-variant" aria-labelledby="supported-by">
-          <h3 id="supported-by" className="font-label-caps text-label-caps text-bronze tracking-widest uppercase text-center mb-8 scroll-margin-[76px] sm:scroll-margin-16">
-            Supported By
-          </h3>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:flex md:flex-wrap md:justify-center md:items-center md:gap-x-10 md:gap-y-8 md:max-w-[880px] md:mx-auto">
-            {[
-              {
-                src: '/images/recognition/manipal-university-jaipur-logo.png',
-                alt: 'Manipal University Jaipur',
-                maxWidthClass: 'max-w-[148px] md:max-w-[164px]',
-              },
-              {
-                src: '/images/recognition/partner-1.png',
-                alt: 'AIC-MUJ — Atal Incubation Centre',
-                maxWidthClass: 'max-w-[96px] md:max-w-[112px]',
-              },
-              {
-                src: '/images/recognition/e-cell-muj-logo-dark.png',
-                alt: 'E-Cell, Manipal University Jaipur',
-                maxWidthClass: 'max-w-[96px] md:max-w-[108px]',
-              },
-              {
-                src: '/images/recognition/partner-2.png',
-                alt: 'Code Capital & Coffee',
-                maxWidthClass: 'max-w-[96px] md:max-w-[112px]',
-              },
-              {
-                src: '/images/recognition/partner-3.png',
-                alt: 'HACKHAZARDS / NAMESPACE',
-                maxWidthClass: 'max-w-[140px] md:max-w-[154px]',
-              },
-              {
-                src: '/images/recognition/seva-first-innovation-challenge-logo-dark.png',
-                alt: 'Seva First Innovation Challenge 2026',
-                maxWidthClass: 'max-w-[140px] md:max-w-[154px]',
-              },
-              {
-                src: '/images/recognition/lifesci-launchpad-logo-dark.png',
-                alt: 'LifeSci Launchpad 2026',
-                maxWidthClass: 'max-w-[140px] md:max-w-[154px]',
-              },
-            ].map((logo, index, list) => (
+        {/* Separated Institutional Support (3-up) vs Recognized At (4-up) — zero orphan grids */}
+        <section className="py-14 lg:py-20 px-5 sm:px-6 lg:px-10 max-w-[1200px] mx-auto border-t border-[#3A2A2D]/70" aria-labelledby="supported-by">
+          <h2
+            id="supported-by"
+            className="font-heading font-semibold text-[13px] text-[#C8934F] tracking-[0.12em] uppercase text-center mb-8 scroll-mt-[76px] sm:scroll-mt-16"
+          >
+            Incubated &amp; Supported By
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[820px] mx-auto mb-14">
+            {institutionalPartners.map((logo) => (
               <div
                 key={logo.alt}
-                className={`flex items-center justify-center p-1.5 h-14 md:h-16 md:w-[176px] opacity-75 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 ${
-                  index === list.length - 1 ? 'col-span-2 justify-self-center w-1/2 md:w-[176px]' : ''
-                }`}
+                className="flex items-center justify-center h-20 rounded-xl bg-[#0C0A0B] border border-[#3A2A2D]/80 px-6"
               >
                 <img
                   alt={logo.alt}
-                  className={`h-auto max-h-full w-auto object-contain ${logo.maxWidthClass}`}
                   src={logo.src}
                   width="160"
                   height="56"
-                  loading="lazy"
                   decoding="async"
+                  className="max-h-12 w-auto max-w-full object-contain opacity-95"
+                />
+              </div>
+            ))}
+          </div>
+
+          <h2 className="font-heading font-semibold text-[13px] text-[#C8934F] tracking-[0.12em] uppercase text-center mb-8">
+            Recognized At
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-[960px] mx-auto">
+            {competitionPrograms.map((logo) => (
+              <div
+                key={logo.alt}
+                className="flex items-center justify-center h-20 rounded-xl bg-[#0C0A0B] border border-[#3A2A2D]/80 px-4"
+              >
+                <img
+                  alt={logo.alt}
+                  src={logo.src}
+                  width="150"
+                  height="52"
+                  decoding="async"
+                  className="max-h-11 w-auto max-w-full object-contain opacity-95"
                 />
               </div>
             ))}
@@ -175,31 +187,32 @@ export const TrustAndRecognition: React.FC = () => {
         </section>
 
         {/* Final CTA */}
-        <section className="bg-[#0C0A0B] py-12 lg:py-24 px-5 sm:px-6 lg:px-10 text-center border-t border-outline-variant">
+        <section className="bg-[#0C0A0B] py-14 lg:py-20 px-5 sm:px-6 lg:px-10 text-center border-t border-[#3A2A2D]/70">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-display-hero text-display-hero text-on-surface mb-6">Join the Mission</h2>
-            <p className="font-body text-body-lg text-on-surface-variant mb-10 leading-relaxed">
-              We are actively seeking partners, mentors, and integration opportunities to scale ARIA's impact.
+            <h2 className="font-heading font-bold tracking-[-0.02em] text-[clamp(1.85rem,4vw,2.75rem)] text-[#F2EDE9] mb-4">
+              Join the Mission
+            </h2>
+            <p className="font-body text-[16px] md:text-[18px] text-[#D8D3D0] mb-8 leading-relaxed">
+              We are actively seeking pilot partners, mentors, and integration opportunities to validate ARIA&apos;s impact.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
               <Link
                 to="/partner-with-us"
-                className="w-full max-w-[360px] sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-primary-container text-cream font-label-caps text-label-caps px-8 py-4 rounded hover:bg-burgundy-light transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer shadow-md"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center bg-[#5C1A24] text-[#F2EDE9] font-heading font-semibold text-[15px] px-7 rounded-full hover:bg-[#7A2B37] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8]"
               >
-                Partner With Us
+                Partner with us
               </Link>
               <Link
-                to="/partner-with-us"
-                className="w-full max-w-[360px] sm:w-auto min-h-[44px] inline-flex items-center justify-center font-label-caps text-label-caps text-primary border border-transparent sm:border-0 sm:border-b sm:border-transparent hover:border-primary px-4 py-2 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary rounded cursor-pointer"
+                to="/partner-with-us#contact"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center font-heading font-semibold text-[15px] text-[#F2EDE9] border border-[#3A2A2D] hover:border-[#FFB2B8] hover:text-[#FFB2B8] px-7 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB2B8]"
               >
-                Contact the Team
+                Contact the team
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Fix #13: Shared Footer */}
       <Footer />
     </div>
   );
